@@ -1,91 +1,339 @@
-/* ---------- Player stage ---------- */
-.player {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding-bottom: 24px;
+/* Colours used by the exercise drawings */
+.app {
+  --figure: #fff3e6;
+  --hair: #8a5b3f;
+  --eye-white: #fffaf3;
+  --lid: #f0d3bd;
+}
+.app[data-calm='true'] {
+  --figure: #5b4436;
+  --hair: #b58a6a;
+  --eye-white: #e8dac8;
+  --lid: #6d5141;
 }
 
+/* Library */
+.library,
+.player {
+  width: 100%;
+}
+.library {
+  padding-top: 4px;
+}
+.lib-head {
+  text-align: left;
+}
+.lib-title {
+  margin: 8px 0 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.lib-sub {
+  margin: 6px 0 0;
+  font-size: 0.98rem;
+  opacity: 0.75;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0 18px;
+}
+.tab {
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.tab.sel {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--disc);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.tile:active {
+  transform: scale(0.97);
+}
+.tile-icon {
+  width: 38px;
+  height: 38px;
+  color: var(--accent);
+}
+.tile-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.tile-name {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.tile-blurb {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0.68;
+}
+.tile-dur {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.8rem;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+.tile:focus-visible,
+.tab:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.lib-back {
+  text-align: center;
+  margin-top: 14px;
+}
+
+/* Player */
+.player {
+  text-align: center;
+}
 .stage {
   display: grid;
   place-items: center;
-  width: 100%;
-  max-width: 380px;
-  min-height: 290px;
-  margin: 12px auto 18px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 32px;
-  background: var(--disc);
-  box-sizing: border-box;
+  min-height: 240px;
+  margin: 8px 0 4px;
+}
+.step-text {
+  margin: 14px auto 0;
+  max-width: 30ch;
+  min-height: 3.6em;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.step-text.big {
+  font-size: 1.8rem;
+  font-weight: 200;
+  letter-spacing: 0.04em;
+}
+.progress {
+  height: 4px;
+  margin: 18px 0 10px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 1s linear;
+}
+.done {
+  margin-top: 14px;
+  font-weight: 500;
+  opacity: 1;
 }
 
+/* Shared animations */
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes warm {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.45; }
+}
+
+/* Shared drawing styles (used by original Palming) */
+.h-line * {
+  fill: var(--hand-line);
+  stroke: var(--hand-line);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.h-fill * {
+  fill: var(--hand-skin);
+  stroke: none;
+}
+
+/* ---------- Eyes — ORIGINAL ---------- */
+.far {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.eye-pair {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.eye-svg {
+  width: min(42vw, 168px);
+  height: auto;
+  overflow: visible;
+}
+.eye-svg .sclera { fill: var(--eye-white); }
+.eye-svg .outline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.eye-svg .iris { fill: var(--accent); }
+.eye-svg .iris-inner { fill: #fff; opacity: 0.18; }
+.eye-svg .pupil { fill: #16100d; }
+.eye-svg .shine { fill: #fff; opacity: 0.9; }
+.eye-svg .lid {
+  fill: var(--lid);
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+.eye-svg .lashes {
+  transform-origin: 0px 70px;
+}
+.eye-svg .lashes path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.eye-svg .gazer {
+  transform-origin: 100px 70px;
+}
+
+.eye-pair[data-mode='blink'] .lid { animation: blink-lid 4.5s ease-in-out infinite; }
+.eye-pair[data-mode='blink'] .lashes { animation: blink-lashes 4.5s ease-in-out infinite; }
+@keyframes blink-lid {
+  0%, 8% { transform: scaleY(0); }
+  26%, 40% { transform: scaleY(1); }
+  62%, 100% { transform: scaleY(0); }
+}
+@keyframes blink-lashes {
+  0%, 8% { transform: scaleY(1); }
+  26%, 40% { transform: scaleY(-1); }
+  62%, 100% { transform: scaleY(1); }
+}
+
+.eye-pair[data-mode='circles'] .iris-set { transform: translateX(15px); }
+.eye-pair[data-mode='circles'] .gazer { animation: orbit 4s linear infinite; }
+.eye-pair[data-mode='circles'][data-variant='ccw'] .gazer { animation-direction: reverse; }
+
+/* 20-20-20 scene — ORIGINAL */
+.far-scene {
+  width: min(88vw, 340px);
+  height: auto;
+  overflow: visible;
+}
+.far-scene .hills { fill: var(--accent); fill-opacity: 0.16; }
+.far-scene .horizon { stroke: var(--ink); stroke-opacity: 0.3; stroke-width: 1.5; }
+.far-scene .sun { fill: var(--accent); opacity: 0.7; }
+.far-scene .gaze-line {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 8;
+  stroke-linecap: round;
+  animation: gaze 1.6s linear infinite;
+}
+.far-scene .focus { fill: var(--accent); }
+.far-scene .cap { fill: var(--ink); font-size: 14px; opacity: 0.75; }
+@keyframes gaze {
+  to { stroke-dashoffset: -24; }
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: opacity 0.6s ease;
+}
+.chips[data-variant='look'] .chip:first-child { opacity: 0.35; }
+
+/* Palming — ORIGINAL */
+.palming {
+  --hand-skin: #f8d9be;
+  --hand-line: #7a4a2e;
+  width: min(88vw, 340px);
+  height: auto;
+  overflow: hidden;
+  border-radius: 30px;
+}
+.palming .dark { fill: #17100c; }
+.palming .face {
+  fill: #35261d;
+  stroke: #4a372b;
+  stroke-width: 2;
+  transition: opacity 1s ease;
+}
+.palming .palm {
+  transition: transform 1.2s ease-in-out;
+}
+.palming .palm-l { transform: translate(158px, 110px); }
+.palming .palm-r { transform: translate(242px, 110px) scaleX(-1); }
+.palming .glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: palm-glow 4s ease-in-out infinite;
+}
+@keyframes palm-glow {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.palming[data-variant='rub'] .face { opacity: 0.15; }
+.palming[data-variant='rub'] .glow { animation-duration: 1.2s; }
+.palming[data-variant='rub'] .palm-l { animation: rub-l 0.9s ease-in-out infinite; }
+.palming[data-variant='rub'] .palm-r { animation: rub-r 0.9s ease-in-out infinite; }
+@keyframes rub-l {
+  0%, 100% { transform: translate(186px, 132px); }
+  50% { transform: translate(186px, 168px); }
+}
+@keyframes rub-r {
+  0%, 100% { transform: translate(214px, 168px) scaleX(-1); }
+  50% { transform: translate(214px, 132px) scaleX(-1); }
+}
+
+/* ---------- New Body & Hand SVG tokens ---------- */
 .viz {
   width: 100%;
   max-width: 280px;
   height: auto;
   overflow: visible;
 }
-
-.step-text {
-  margin: 4px 0 18px;
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.45;
-  max-width: 440px;
-}
-
-.step-text.big {
-  font-size: 1.55rem;
-  font-weight: 700;
-}
-
-.progress {
-  width: 100%;
-  max-width: 380px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--line);
-  overflow: hidden;
-}
-
-.progress span {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--accent);
-  transition: width 1s linear;
-}
-
-/* ---------- Shared SVG tokens ---------- */
 .v-aura {
   fill: var(--accent);
   opacity: 0.08;
 }
-
-.v-card {
-  fill: var(--bg2);
-  stroke: var(--line);
-  stroke-width: 2.5;
-}
-
-.v-soft-fill {
-  fill: var(--accent);
-  opacity: 0.24;
-}
-
-.v-accent-fill {
-  fill: var(--accent);
-  opacity: 0.85;
-}
-
-.v-eye-white {
-  fill: var(--eye-white, #ffffff);
-  stroke: var(--ink);
-  stroke-width: 2.6;
-}
-
 .v-guide {
   fill: none;
   stroke: var(--accent);
@@ -93,7 +341,6 @@
   stroke-linecap: round;
   opacity: 0.6;
 }
-
 .v-arrow {
   fill: none;
   stroke: var(--accent);
@@ -101,44 +348,34 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
 .v-chair {
   fill: var(--line);
   opacity: 0.55;
 }
-
 .v-pants {
   fill: color-mix(in srgb, var(--ink) 18%, var(--bg2));
   stroke: var(--ink);
   stroke-width: 2.6;
   stroke-linejoin: round;
 }
-
 .v-shirt {
   fill: color-mix(in srgb, var(--accent) 22%, var(--disc));
   stroke: var(--ink);
   stroke-width: 2.6;
   stroke-linejoin: round;
 }
-
 .v-collar {
   fill: none;
   stroke: var(--ink);
   stroke-width: 2.4;
   stroke-linecap: round;
 }
-
 .v-sleeve-stroke {
   fill: none;
   stroke: var(--ink);
   stroke-width: 22;
   stroke-linecap: round;
 }
-
-.v-sleeve-stroke::after {
-  content: '';
-}
-
 .v-bend-arm {
   fill: none;
   stroke: var(--accent);
@@ -146,28 +383,24 @@
   stroke-linecap: round;
   opacity: 0.85;
 }
-
 .v-skin {
-  fill: var(--figure, #fde9d5);
+  fill: var(--figure, #fff3e6);
   stroke: var(--ink);
   stroke-width: 2.5;
   stroke-linejoin: round;
 }
-
 .v-hair {
-  fill: var(--hair, #6e452b);
+  fill: var(--hair, #8a5b3f);
   stroke: var(--ink);
   stroke-width: 2.4;
   stroke-linejoin: round;
 }
-
 .v-smile {
   fill: none;
   stroke: var(--ink);
   stroke-width: 2.4;
   stroke-linecap: round;
 }
-
 .v-finger {
   fill: none;
   stroke: var(--ink);
@@ -175,144 +408,69 @@
   stroke-linecap: round;
 }
 
-.v-palm {
-  fill: var(--figure, #fde9d5);
-  stroke: var(--ink);
-  stroke-width: 2.5;
-  opacity: 0.96;
-}
-
-.v-glow-ring {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 3;
-  opacity: 0.35;
-  animation: pulse-ring 2.6s ease-in-out infinite;
-}
-
-/* ---------- Eye animations ---------- */
-.eb-lid {
-  fill: var(--lid, var(--figure, #fde9d5));
-  stroke: var(--ink);
-  stroke-width: 2.2;
-  transform-origin: center -12px;
-  animation: slow-blink 4s ease-in-out infinite;
-}
-
-.ec-orbit {
-  transform-origin: 0 0;
-  animation: orbit 4s linear infinite;
-}
-
-.ef-far {
-  opacity: 0.95;
-  transition: transform 0.6s ease, opacity 0.6s ease;
-  transform-origin: center;
-  transform: scale(0.92);
-}
-
-.ef-near {
-  transform-origin: center;
-  transform: scale(1.02);
-  transition: transform 0.6s ease;
-}
-
-.ep-hands-rub {
-  animation: rub-hands 1.4s ease-in-out infinite;
-}
-
-.ep-hands-cup {
-  transform: translateY(-2px);
-  transition: transform 0.6s ease;
-}
-
-/* ---------- Improved Body Animations ---------- */
+/* ---------- New Body Animations ---------- */
 .bf-head-group {
   transform-origin: 120px 88px;
   transition: transform 0.6s ease;
 }
-
 .bf-torso-group {
   transform-origin: 120px 180px;
   transition: transform 0.6s ease;
 }
-
 .bf-shoulder-l {
   transform-origin: 76px 102px;
 }
-
 .bf-shoulder-r {
   transform-origin: 164px 102px;
 }
 
-/* Shoulder rolls */
 .mode-shoulders .bf-shoulder-l,
 .mode-shoulders .bf-shoulder-r {
   animation: roll-shoulder 3s ease-in-out infinite;
 }
-
-/* Neck tilts */
 .mode-neck .bf-head-group {
   animation: tilt-neck 5s ease-in-out infinite;
 }
-
 .mode-neck.var-left .bf-head-group {
   animation: none;
   transform: rotate(-16deg);
 }
-
 .mode-neck.var-right .bf-head-group {
   animation: none;
   transform: rotate(16deg);
 }
-
-/* Chest opener */
 .mode-chest .bf-shoulder-l {
   animation: chest-l 4s ease-in-out infinite;
 }
-
 .mode-chest .bf-shoulder-r {
   animation: chest-r 4s ease-in-out infinite;
 }
-
-/* Seated side bend */
 .mode-bend .bf-torso-group {
   animation: side-bend 5s ease-in-out infinite;
 }
-
 .mode-bend.var-left .bf-torso-group {
   animation: none;
   transform: rotate(-14deg);
 }
-
 .mode-bend.var-right .bf-torso-group {
   animation: none;
   transform: rotate(14deg);
 }
-
-/* Seated twist */
 .mode-twist .bf-torso-group {
   animation: twist-torso 5s ease-in-out infinite;
 }
-
 .mode-twist .bf-face {
   animation: twist-face 5s ease-in-out infinite;
 }
 
-/* ---------- Wrist & Finger Animations ---------- */
+/* ---------- New Wrist & Finger Animations ---------- */
 .hw-hand {
   transform-origin: 118px 112px;
   animation: wrist-flex 4s ease-in-out infinite;
 }
-
 .hw-hand.is-down {
   animation-direction: reverse;
 }
-
-.hf-group path.v-finger {
-  transition: transform 0.6s ease;
-}
-
 .hf-f1,
 .hf-f2,
 .hf-f3,
@@ -322,26 +480,6 @@
   animation: finger-pulse 3.6s ease-in-out infinite;
 }
 
-@keyframes slow-blink {
-  0%, 70%, 100% { transform: scaleY(0.05); }
-  80%, 92% { transform: scaleY(2.1); }
-}
-
-@keyframes orbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes rub-hands {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes pulse-ring {
-  0%, 100% { transform: scale(0.96); opacity: 0.28; }
-  50% { transform: scale(1.04); opacity: 0.5; }
-}
-
 @keyframes roll-shoulder {
   0% { transform: translate(0, 0); }
   25% { transform: translate(0, -10px); }
@@ -349,57 +487,48 @@
   75% { transform: translate(0, 3px); }
   100% { transform: translate(0, 0); }
 }
-
 @keyframes tilt-neck {
   0%, 100% { transform: rotate(0deg); }
   28% { transform: rotate(-16deg); }
   50% { transform: rotate(0deg); }
   78% { transform: rotate(16deg); }
 }
-
 @keyframes chest-l {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(14deg); }
 }
-
 @keyframes chest-r {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-14deg); }
 }
-
 @keyframes side-bend {
   0%, 100% { transform: rotate(0deg); }
   30% { transform: rotate(13deg); }
   60% { transform: rotate(0deg); }
   85% { transform: rotate(-13deg); }
 }
-
 @keyframes twist-torso {
   0%, 100% { transform: scaleX(1); }
   25%, 75% { transform: scaleX(0.84); }
 }
-
 @keyframes twist-face {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(9px); }
   75% { transform: translateX(-9px); }
 }
-
 @keyframes wrist-flex {
   0%, 100% { transform: translate(118px, 112px) rotate(-32deg); }
   50% { transform: translate(118px, 112px) rotate(32deg); }
 }
-
 @keyframes finger-pulse {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .eb-lid,
-  .ec-orbit,
-  .ep-hands-rub,
-  .v-glow-ring,
+  .eye-pair *,
+  .far-scene *,
+  .palming *,
   .bf-shoulder-l,
   .bf-shoulder-r,
   .bf-head-group,
@@ -412,5 +541,6 @@
   .hf-f4,
   .hf-f5 {
     animation: none !important;
+    transition: none !important;
   }
 }

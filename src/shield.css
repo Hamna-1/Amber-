@@ -1,0 +1,132 @@
+/* ---------- Full-screen click-through tint overlay ---------- */
+.tint-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background: #ff9f43;
+  mix-blend-mode: multiply;
+  transition: opacity 0.25s ease;
+}
+
+/* Soft glare brightness reduction */
+.app[data-glare='true'] {
+  filter: brightness(0.92) contrast(0.96);
+}
+
+/* Pause all animations when user enables Pause animations */
+.app[data-pause-motion='true'],
+.app[data-pause-motion='true'] *,
+.app[data-pause-motion='true'] *::before,
+.app[data-pause-motion='true'] *::after {
+  animation-play-state: paused !important;
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ---------- Sensory Shield card ---------- */
+.shield-card {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--disc);
+  text-align: left;
+}
+
+.shield-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.shield-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.shield-sub {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  opacity: 0.7;
+}
+
+.shield-active-pill {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.glare-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.glare-fix-btn {
+  padding: 5px 11px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shield-control {
+  padding: 8px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.shield-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.shield-value {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.shield-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.shield-card .row {
+  padding-top: 12px;
+  padding-bottom: 4px;
+}
+
+.shield-card .row + .row {
+  margin-top: 8px;
+}
+
+.shield-slider:focus-visible,
+.glare-fix-btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

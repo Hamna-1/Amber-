@@ -1,103 +1,177 @@
 import Lily from './Lily.jsx'
 
-function EyeFar({ variant }) {
-  const far = variant === 'far'
-  return (
-    <svg className="viz" viewBox="0 0 240 200" aria-hidden="true">
-      <g className={far ? 'ef-far' : 'ef-near'}>
-        <rect x="34" y="42" width="172" height="106" rx="18" className="v-card" />
-        <path d="M56 122 L92 84 L120 110 L148 76 L184 122 Z" className="v-soft-fill" />
-        <circle cx="80" cy="68" r="10" className="v-accent-fill" />
-      </g>
-      <g className="ef-eye" transform="translate(120 162)">
-        <path d="M-38 0 Q0 -26 38 0 Q0 26 -38 0 Z" className="v-eye-white" />
-        <circle className={far ? 'ef-pupil-far' : 'ef-pupil-near'} cx="0" cy="0" r="9" fill="var(--ink)" />
-        <circle cx="3" cy="-3" r="2.6" fill="#fff" opacity="0.9" />
-      </g>
-    </svg>
-  )
+/* ---------- Eyes (a pair, with lashes) — ORIGINAL ---------- */
+const ALMOND = 'M20 70 Q100 5 180 70 Q100 135 20 70 Z'
+const P0 = [20, 70]
+const P1 = [100, 5]
+const P2 = [180, 70]
+
+function lashPath(t) {
+  const u = 1 - t
+  const x = u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0]
+  const y = u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1]
+  const dx = 2 * u * (P1[0] - P0[0]) + 2 * t * (P2[0] - P1[0])
+  const dy = 2 * u * (P1[1] - P0[1]) + 2 * t * (P2[1] - P1[1])
+  const len = Math.hypot(dx, dy)
+  const tx = dx / len
+  const ty = dy / len
+  const nx = ty
+  const ny = -tx
+  const l = 9 + 10 * Math.sin(Math.PI * t)
+  const sway = (t - 0.5) * 18
+  const ex = x + nx * l + tx * sway
+  const ey = y + ny * l + ty * sway
+  const cx = x + nx * l * 0.6
+  const cy = y + ny * l * 0.6
+  return `M${x.toFixed(1)} ${y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`
 }
 
-function EyeCircles() {
+const LASHES = [0.08, 0.16, 0.24, 0.32, 0.4, 0.5, 0.6, 0.68, 0.76, 0.84, 0.92].map(lashPath)
+
+function OneEye({ id }) {
   return (
-    <svg className="viz" viewBox="0 0 240 200" aria-hidden="true">
-      <circle cx="120" cy="100" r="66" className="v-guide" strokeDasharray="6 8" />
-      <g transform="translate(120 100)">
-        <path d="M-66 0 Q0 -44 66 0 Q0 44 -66 0 Z" className="v-eye-white" />
-        <g className="ec-orbit">
-          <circle cx="0" cy="-16" r="15" className="v-accent-fill" />
-          <circle cx="0" cy="-16" r="7" fill="var(--ink)" />
-          <circle cx="3" cy="-19" r="2.5" fill="#fff" opacity="0.9" />
+    <svg className="eye-svg" viewBox="0 0 200 140" aria-hidden="true">
+      <defs>
+        <clipPath id={`clip-${id}`}>
+          <path d={ALMOND} />
+        </clipPath>
+      </defs>
+      <path d={ALMOND} className="sclera" />
+      <g clipPath={`url(#clip-${id})`}>
+        <g className="gazer">
+          <g className="iris-set">
+            <circle className="iris" cx="100" cy="70" r="25" />
+            <circle className="iris-inner" cx="100" cy="70" r="16" />
+            <circle className="pupil" cx="100" cy="70" r="9" />
+            <circle className="shine" cx="92" cy="61" r="4.5" />
+          </g>
         </g>
+        <rect className="lid" x="18" y="34" width="164" height="72" />
+      </g>
+      <path d={ALMOND} className="outline" />
+      <g className="lashes">
+        {LASHES.map((d) => (
+          <path key={d} d={d} />
+        ))}
       </g>
     </svg>
   )
 }
 
-function EyeBlink() {
+function EyePair({ mode, variant }) {
   return (
-    <svg className="viz" viewBox="0 0 240 200" aria-hidden="true">
-      <g transform="translate(76 102)">
-        <path d="M-32 0 Q0 -22 32 0 Q0 22 -32 0 Z" className="v-eye-white" />
-        <circle cx="0" cy="0" r="8" fill="var(--ink)" />
-        <path d="M-33 0 Q0 -24 33 0 Q0 -2 -33 0 Z" className="eb-lid" />
-      </g>
-      <g transform="translate(164 102)">
-        <path d="M-32 0 Q0 -22 32 0 Q0 22 -32 0 Z" className="v-eye-white" />
-        <circle cx="0" cy="0" r="8" fill="var(--ink)" />
-        <path d="M-33 0 Q0 -24 33 0 Q0 -2 -33 0 Z" className="eb-lid" />
-      </g>
-    </svg>
+    <div className="eye-pair" data-mode={mode} data-variant={variant} aria-hidden="true">
+      <OneEye id="l" />
+      <OneEye id="r" />
+    </div>
   )
 }
 
-function EyePalming({ variant }) {
-  const cup = variant === 'cup'
+function FarScene() {
   return (
-    <svg className="viz" viewBox="0 0 240 200" aria-hidden="true">
-      <g transform="translate(120 100)">
-        <ellipse cx="0" cy="0" rx="54" ry="62" className="v-skin" />
-        <path d="M-46 -18 Q-44 -64 0 -64 Q44 -64 46 -18 Q24 -38 0 -38 Q-24 -38 -46 -18 Z" className="v-hair" />
-        <circle cx="-18" cy="-4" r="4" fill="var(--ink)" />
-        <circle cx="18" cy="-4" r="4" fill="var(--ink)" />
-        <path d="M-12 20 Q0 29 12 20" className="v-smile" />
-
-        <g className={cup ? 'ep-hands-cup' : 'ep-hands-rub'}>
-          <ellipse cx="-24" cy="-2" rx="22" ry="26" className="v-palm" />
-          <ellipse cx="24" cy="-2" rx="22" ry="26" className="v-palm" />
-        </g>
-        {cup && <circle cx="0" cy="-2" r="56" className="v-glow-ring" />}
-      </g>
+    <svg className="far-scene" viewBox="0 0 400 100" aria-hidden="true">
+      <path className="hills" d="M0 70 L60 48 L110 66 L170 40 L230 64 L290 44 L340 62 L400 50 L400 100 L0 100 Z" />
+      <line className="horizon" x1="0" y1="70" x2="400" y2="70" />
+      <circle className="sun" cx="335" cy="26" r="12" />
+      <line className="gaze-line" x1="100" y1="0" x2="190" y2="66" />
+      <line className="gaze-line" x1="300" y1="0" x2="210" y2="66" />
+      <circle className="focus" cx="200" cy="66" r="5" />
+      <text className="cap" x="200" y="92" textAnchor="middle">20 feet (6 metres) away</text>
     </svg>
   )
 }
 
-/* Improved smooth upper-body figure used for Neck, Shoulders, and Back */
+function Far({ variant }) {
+  return (
+    <div className="far">
+      <EyePair mode="far" variant={variant} />
+      <FarScene />
+      <div className="chips" data-variant={variant}>
+        <span className="chip">20 minutes</span>
+        <span className="chip">20 feet</span>
+        <span className="chip">20 seconds</span>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Palming — ORIGINAL ---------- */
+const PALM_FINGERS = [
+  { x: -30, len: 36 },
+  { x: -15, len: 46 },
+  { x: 0, len: 42 },
+  { x: 15, len: 32 },
+]
+
+function PalmShapes() {
+  return (
+    <>
+      {PALM_FINGERS.map((f) => (
+        <rect key={f.x} x={f.x} y={-f.len} width={15} height={f.len + 14} rx={7.5} />
+      ))}
+      <rect x={-30} y={-6} width={60} height={56} rx={22} />
+      <rect x={24} y={14} width={34} height={15} rx={7.5} transform="rotate(-28 24 21)" />
+    </>
+  )
+}
+
+function Palm({ side }) {
+  return (
+    <g className={`palm palm-${side}`}>
+      <g className="glow">
+        <circle r="100" fill="url(#warmGlow)" />
+      </g>
+      <g className="h-line">
+        <PalmShapes />
+      </g>
+      <g className="h-fill">
+        <PalmShapes />
+      </g>
+    </g>
+  )
+}
+
+function Palming({ variant }) {
+  return (
+    <svg className="palming" viewBox="0 0 400 240" data-variant={variant} aria-hidden="true">
+      <defs>
+        <radialGradient id="warmGlow">
+          <stop offset="0" stopColor="#FFC15E" stopOpacity="1" />
+          <stop offset="0.45" stopColor="#FF9A3C" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#FF8A2B" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect className="dark" x="0" y="0" width="400" height="240" />
+      <ellipse className="face" cx="200" cy="124" rx="98" ry="108" />
+      <Palm side="l" />
+      <Palm side="r" />
+    </svg>
+  )
+}
+
+/* ---------- Neck, Shoulders & Back — NEW ---------- */
 function SmoothFigure({ variant, mode }) {
   return (
-    <svg className={`viz viz-body mode-${mode} var-${variant || 'idle'}`} viewBox="0 0 240 220" aria-hidden="true">
-      {/* Subtle aura / focus ring */}
+    <svg
+      className={`viz viz-body mode-${mode} var-${variant || 'idle'}`}
+      viewBox="0 0 240 220"
+      aria-hidden="true"
+    >
       <circle cx="120" cy="108" r="82" className="v-aura" />
 
-      {/* Chair back hint for seated back stretches */}
       {mode === 'twist' && (
         <rect x="64" y="128" width="112" height="72" rx="18" className="v-chair" />
       )}
 
-      {/* Lower hips / seat base */}
       <path d="M74 214 L82 178 Q120 190 158 178 L166 214 Z" className="v-pants" />
 
-      {/* Upper body pivots smoothly from hips for bend / twist */}
       <g className="bf-torso-group">
-        {/* Soft torso silhouette (shirt/sweater) */}
         <path
           d="M84 184 Q78 134 72 114 Q72 96 96 92 L144 92 Q168 96 168 114 Q162 134 156 184 Z"
           className="v-shirt"
         />
-        {/* Natural curved neckline */}
         <path d="M98 93 Q120 112 142 93" className="v-collar" />
 
-        {/* Shoulders + relaxed arms */}
         <g className="bf-shoulder-l">
           <path d="M76 102 Q58 106 54 134 L50 166" className="v-sleeve-stroke" />
           <circle cx="50" cy="170" r="8.5" className="v-skin" />
@@ -107,12 +181,10 @@ function SmoothFigure({ variant, mode }) {
           <circle cx="190" cy="170" r="8.5" className="v-skin" />
         </g>
 
-        {/* Overhead arm for seated side bend */}
         {mode === 'bend' && (
           <path d="M76 102 Q68 58 112 38" className="v-bend-arm" />
         )}
 
-        {/* Open chest arc arrows */}
         {mode === 'chest' && (
           <g className="v-motion">
             <path d="M56 118 Q38 110 38 92" className="v-arrow" />
@@ -122,26 +194,19 @@ function SmoothFigure({ variant, mode }) {
           </g>
         )}
 
-        {/* Neck (tapered, connects smoothly into shirt collar) */}
         <g className="bf-head-group">
           <path d="M107 96 L109 70 L131 70 L133 96 Q120 105 107 96 Z" className="v-skin" />
-          {/* Gentle shadow under chin */}
           <path d="M109 74 Q120 82 131 74 L131 70 L109 70 Z" fill="var(--ink)" opacity="0.08" />
 
-          {/* Ears */}
           <ellipse cx="90" cy="52" rx="6" ry="9" className="v-skin" />
           <ellipse cx="150" cy="52" rx="6" ry="9" className="v-skin" />
-
-          {/* Head */}
           <ellipse cx="120" cy="50" rx="28" ry="32" className="v-skin" />
 
-          {/* Soft modern hair silhouette */}
           <path
             d="M91 49 Q90 16 120 15 Q150 16 149 49 Q142 30 120 30 Q98 30 91 49 Z"
             className="v-hair"
           />
 
-          {/* Calm facial features */}
           <g className="bf-face">
             <circle cx="110" cy="50" r="2.8" fill="var(--ink)" />
             <circle cx="130" cy="50" r="2.8" fill="var(--ink)" />
@@ -152,7 +217,6 @@ function SmoothFigure({ variant, mode }) {
         </g>
       </g>
 
-      {/* Directional motion indicators */}
       {mode === 'shoulders' && (
         <g className="v-motion">
           <path d="M44 96 A16 16 0 1 1 58 76" className="v-arrow" />
@@ -174,44 +238,35 @@ function SmoothFigure({ variant, mode }) {
   )
 }
 
-/* Improved Wrist Stretch visual */
+/* ---------- Hands & Wrists — NEW ---------- */
 function HandWrist({ variant }) {
   const down = variant === 'down'
   return (
     <svg className="viz" viewBox="0 0 240 200" aria-hidden="true">
       <circle cx="120" cy="108" r="72" className="v-aura" />
-      {/* Forearm */}
       <rect x="28" y="96" width="96" height="32" rx="16" className="v-shirt" />
-      {/* Wrist pivot + articulated hand */}
       <g className={`hw-hand ${down ? 'is-down' : 'is-up'}`} transform="translate(118 112)">
-        {/* Palm */}
         <path d="M0 -13 L34 -14 Q46 -12 46 0 Q46 13 34 15 L0 13 Z" className="v-skin" />
-        {/* Fingers */}
         <path d="M40 -11 L68 -12" className="v-finger" />
         <path d="M44 -3 L74 -4" className="v-finger" />
         <path d="M44 5 L72 5" className="v-finger" />
         <path d="M40 12 L64 13" className="v-finger" />
-        {/* Thumb */}
         <path d="M16 -12 L26 -29" className="v-finger" />
       </g>
-      {/* Curved motion guide */}
       <path d="M174 56 Q198 112 174 166" className="v-guide" strokeDasharray="5 6" />
       <path d={down ? 'M168 158 L174 168 L182 160' : 'M168 64 L174 54 L182 62'} className="v-arrow" />
     </svg>
   )
 }
 
-/* Improved Finger Stretch visual */
 function HandFingers({ variant }) {
   const spread = variant === 'spread' || variant === 'open'
   return (
     <svg className="viz" viewBox="0 0 240 200" aria-hidden="true">
       <circle cx="120" cy="108" r="72" className="v-aura" />
       <g className={`hf-group ${spread ? 'is-spread' : 'is-curl'}`} transform="translate(120 126)">
-        {/* Wrist & palm */}
         <rect x="-22" y="10" width="44" height="38" rx="14" className="v-shirt" />
         <path d="M-28 2 Q-28 -24 0 -24 Q28 -24 28 2 L24 20 L-24 20 Z" className="v-skin" />
-        {/* Articulated fingers fanning out */}
         <g className="hf-f1"><path d="M-26 2 L-54 -20" className="v-finger" /></g>
         <g className="hf-f2"><path d="M-16 -18 L-28 -62" className="v-finger" /></g>
         <g className="hf-f3"><path d="M-2 -22 L-2 -72" className="v-finger" /></g>
@@ -222,18 +277,19 @@ function HandFingers({ variant }) {
   )
 }
 
+/* ---------- Picker ---------- */
 export default function Visual({ type, variant }) {
   switch (type) {
     case 'lily':
       return <Lily />
     case 'eye-far':
-      return <EyeFar variant={variant} />
+      return <Far variant={variant} />
     case 'eye-circles':
-      return <EyeCircles />
+      return <EyePair mode="circles" variant={variant} />
     case 'eye-blink':
-      return <EyeBlink />
+      return <EyePair mode="blink" variant={variant} />
     case 'eye-palming':
-      return <EyePalming variant={variant} />
+      return <Palming variant={variant} />
     case 'body-shoulders':
       return <SmoothFigure variant={variant} mode="shoulders" />
     case 'body-neck':
@@ -249,6 +305,6 @@ export default function Visual({ type, variant }) {
     case 'hand-fingers':
       return <HandFingers variant={variant} />
     default:
-      return <Lily />
+      return null
   }
 }

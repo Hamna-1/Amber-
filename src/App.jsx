@@ -2,15 +2,31 @@ import { useState, useEffect, useCallback } from 'react'
 import ResetLibrary from './ResetLibrary.jsx'
 import ResetPlayer from './ResetPlayer.jsx'
 import SuggestionCard from './SuggestionCard.jsx'
+import MigrainePanel from './MigrainePanel.jsx'
+import SensoryShield from './SensoryShield.jsx'
 import { EXERCISES } from './exercises.js'
 import { getSuggestion } from './suggest.js'
+import { loadLogs, saveLogs, createLog, hasRecentHeadache, makeDemoLogs } from './logs.js'
 import { THEMES, themeVars } from './themes.js'
 import './App.css'
 import './resets.css'
 import './suggest.css'
+import './migraine.css'
+import './shield.css'
 
 const RADIUS = 88
 const RING = 2 * Math.PI * RADIUS
+const SHIELD_KEY = 'amber-shield'
+const DEFAULT_SHIELD = { tint: 0, pauseMotion: false, glareGuard: false }
+
+function loadShield() {
+  try {
+    const raw = localStorage.getItem(SHIELD_KEY)
+    return raw ? { ...DEFAULT_SHIELD, ...JSON.parse(raw) } : DEFAULT_SHIELD
+  } catch {
+    return DEFAULT_SHIELD
+  }
+}
 
 const LEVELS = {
   green: { label: 'Rested', msg: "You're in a good rhythm. Keep it steady." },
@@ -70,6 +86,8 @@ export default function App() {
   const [view, setView] = useState('home')
   const [exercise, setExercise] = useState(null)
   const [doneMsg, setDoneMsg] = useState('')
+  const [logs, setLogs] = useState(() => loadLogs())
+  const [shield, setShield] = useState(() => loadShield())
   const [themeKey, setThemeKey] = useState(() => {
     try {
       const saved = localStorage.getItem('amber-theme')
@@ -89,6 +107,18 @@ export default function App() {
   }
 
   useEffect(() => {
+    saveLogs(logs)
+  }, [logs])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SHIELD_KEY, JSON.stringify(shield))
+    } catch {
+      // storage unavailable
+    }
+  }, [shield])
+
+  useEffect(() => {
     if (view !== 'home') return
     const id = setInterval(() => {
       setActiveSeconds((s) => s + (demoSpeed ? 60 : 1))
@@ -104,13 +134,15 @@ export default function App() {
 
   const { score, level, lateBonus } = getStrain(activeSeconds)
   const calm = manualCalm || level === 'red'
+  const recentHeadache = hasRecentHeadache(logs, 60)
+
   const suggestion = getSuggestion({
     level,
     activeSeconds,
     hour: new Date().getHours(),
+    recentHeadache,
   })
 
-  // Hide only while Demo speed is actively running so it comes right back when turned off
   const since = demoSpeed ? null : formatClock(startedAt)
 
   const pickExercise = (e) => {
@@ -125,8 +157,51 @@ export default function App() {
     setView('home')
   }, [exercise])
 
+  const logMoment = (type) => {
+    const entry = createLog({ type, activeSeconds, score, calm })
+    setLogs((prev) => [entry, ...prev])
+    if (type === 'headache') {
+      setDoneMsg('Headache logged. Palming is now suggested for you.')
+    } else {
+      setDoneMsg('Drained moment logged. Check Insights anytime.')
+    }
+  }
+
+  const loadDemoData = () => {
+    setLogs(makeDemoLogs())
+    setDoneMsg('Sample week of logs loaded.')
+  }
+
+  const clearLogs = () => {
+    setLogs([])
+    setDoneMsg('All logs cleared.')
+  }
+
+  const exportLogs = () => {
+    const blob = new Blob([JSON.stringify(logs, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'amber-logs.json'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
   return (
-    <div className="app" data-calm={calm} style={themeVars(themeKey, level, calm)}>
+    <div
+      className="app"
+      data-calm={calm}
+      data-glare={shield.glareGuard}
+      data-pause-motion={shield.pauseMotion}
+      style={themeVars(themeKey, level, calm)}
+    >
+      {/* Click-through warm tint overlay */}
+      <div
+        className="tint-overlay"
+        aria-hidden="true"
+        style={{ opacity: shield.tint / 100 }}
+      />
+
       <header className="site-header">
         <div className="brand">
           <h1 className="logo">Amber</h1>
@@ -138,6 +213,17 @@ export default function App() {
         <ResetLibrary
           suggestion={suggestion}
           onPick={pickExercise}
+          onBack={() => setView('home')}
+        />
+      )}
+
+      {view === 'insights' && (
+        <MigrainePanel
+          logs={logs}
+          onLog={logMoment}
+          onLoadDemo={loadDemoData}
+          onClear={clearLogs}
+          onExport={exportLogs}
           onBack={() => setView('home')}
         />
       )}
@@ -207,6 +293,44 @@ export default function App() {
                   <path d="M9 6 L15 12 L9 18" />
                 </svg>
               </button>
+
+              <section className="quick-log-card">
+                <div className="ql-head">
+                  <p className="ql-title">Quick check-in</p>
+                  <button
+                    type="button"
+                    className="ql-link"
+                    onClick={() => setView('insights')}
+                  >
+                    View insights{logs.length > 0 ? ` (${logs.length})` : ''} →
+                  </button>
+                </div>
+                <div className="quick-log-row">
+                  <button
+                    type="button"
+                    className="log-btn log-headache"
+                    onClick={() => logMoment('headache')}
+                  >
+                    <span className="log-dot" aria-hidden="true" />
+                    <span>I have a headache</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="log-btn log-drained"
+                    onClick={() => logMoment('drained')}
+                  >
+                    <span className="log-dot" aria-hidden="true" />
+                    <span>I feel drained</span>
+                  </button>
+                </div>
+              </section>
+
+              <SensoryShield
+                shield={shield}
+                onChange={setShield}
+                lateHours={lateBonus > 0}
+                level={level}
+              />
 
               <section className="settings">
                 <div className="row">
