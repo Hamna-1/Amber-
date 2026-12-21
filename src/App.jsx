@@ -4,7 +4,6 @@ import ResetPlayer from './ResetPlayer.jsx'
 import SuggestionCard from './SuggestionCard.jsx'
 import MigrainePanel from './MigrainePanel.jsx'
 import SensoryShield from './SensoryShield.jsx'
-import RemindersCard from './RemindersCard.jsx'
 import { EXERCISES } from './exercises.js'
 import { getSuggestion } from './suggest.js'
 import { loadLogs, saveLogs, createLog, hasRecentHeadache, makeDemoLogs } from './logs.js'
@@ -96,6 +95,7 @@ export default function App() {
   const [exercise, setExercise] = useState(null)
   const [doneMsg, setDoneMsg] = useState('')
   const [toast, setToast] = useState(null)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [logs, setLogs] = useState(() => loadLogs())
   const [shield, setShield] = useState(() => loadJson(SHIELD_KEY, DEFAULT_SHIELD))
   const [reminders, setReminders] = useState(() => loadJson(REMINDERS_KEY, DEFAULT_REMINDERS))
@@ -104,6 +104,7 @@ export default function App() {
   )
   const notifiedMilestones = useRef(new Set())
   const lastTickRef = useRef(Date.now())
+  const supported = notificationsSupported()
 
   const [themeKey, setThemeKey] = useState(() => {
     try {
@@ -143,7 +144,6 @@ export default function App() {
     }
   }, [reminders])
 
-  // Real-time delta timer so background tab throttling doesn't slow down tracking
   useEffect(() => {
     lastTickRef.current = Date.now()
     if (view !== 'home') return
@@ -173,13 +173,11 @@ export default function App() {
     recentHeadache,
   })
 
-  // Live browser tab title so users can glance at strain from other tabs
   useEffect(() => {
     const label = level === 'red' ? 'High strain' : level === 'yellow' ? 'Building' : 'Rested'
     document.title = `${score} · ${label} — Amber`
   }, [score, level])
 
-  // Trigger soft bell and desktop notification once per break milestone
   useEffect(() => {
     if (view !== 'home') return
     const minutes = Math.floor(activeSeconds / 60)
@@ -406,20 +404,6 @@ export default function App() {
                 </div>
               </section>
 
-              <RemindersCard
-                reminders={reminders}
-                notifStatus={notifStatus}
-                onToggleNotifs={handleToggleNotifs}
-                onToggleBell={() => setReminders((r) => ({ ...r, bell: !r.bell }))}
-                onTestBell={playSoftBell}
-                onTestNotif={() =>
-                  sendBreakNotification({
-                    title: `Amber · Try ${suggestion.exercise.name}`,
-                    body: suggestion.reason,
-                  })
-                }
-              />
-
               <SensoryShield
                 shield={shield}
                 onChange={setShield}
@@ -427,30 +411,30 @@ export default function App() {
                 level={level}
               />
 
-              <section className="settings">
-                <div className="row">
-                  <div>
-                    <p className="row-title">Theme</p>
-                    <p className="row-hint">{THEMES[themeKey].name}</p>
-                  </div>
-                  <div className="swatches" role="radiogroup" aria-label="Theme">
-                    {Object.entries(THEMES).map(([key, t]) => (
-                      <button
-                        key={key}
-                        type="button"
-                        role="radio"
-                        aria-checked={key === themeKey}
-                        aria-label={t.name}
-                        title={t.name}
-                        className={`swatch ${key === themeKey ? 'sel' : ''}`}
-                        style={{
-                          background: `linear-gradient(135deg, ${t.green.bg2} 0 34%, ${t.yellow.bg2} 34% 67%, ${t.red.bg2} 67%)`,
-                        }}
-                        onClick={() => chooseTheme(key)}
-                      />
-                    ))}
-                  </div>
+              <section className="quick-test-bar">
+                <span className="quick-test-label">Preview alerts</span>
+                <div className="quick-test-btns">
+                  <button type="button" className="data-btn" onClick={playSoftBell}>
+                    Test bell
+                  </button>
+                  {supported && notifStatus === 'granted' && (
+                    <button
+                      type="button"
+                      className="data-btn"
+                      onClick={() =>
+                        sendBreakNotification({
+                          title: `Amber · Try ${suggestion.exercise.name}`,
+                          body: suggestion.reason,
+                        })
+                      }
+                    >
+                      Test pop-up
+                    </button>
+                  )}
                 </div>
+              </section>
+
+              <section className="settings">
                 <Toggle
                   label="Calm Mode"
                   hint={level === 'red' ? 'Always on at high strain' : 'Warms and dims the screen'}
@@ -465,6 +449,111 @@ export default function App() {
                   onChange={() => setDemoSpeed(!demoSpeed)}
                 />
               </section>
+
+              {/* Collapsible folder for one-time settings */}
+              <section className="settings-folder">
+                <button
+                  type="button"
+                  className="settings-folder-btn"
+                  aria-expanded={settingsOpen}
+                  onClick={() => setSettingsOpen((o) => !o)}
+                >
+                  <span className="settings-folder-left">
+                    <span className="settings-folder-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" />
+                      </svg>
+                    </span>
+                    <span>
+                      <p className="settings-folder-title">Settings</p>
+                      <p className="settings-folder-sub">
+                        Background reminders, glare guard, motion & theme
+                      </p>
+                    </span>
+                  </span>
+                  <svg
+                    className={`settings-folder-chevron ${settingsOpen ? 'open' : ''}`}
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9 L12 15 L18 9" />
+                  </svg>
+                </button>
+
+                {settingsOpen && (
+                  <div className="settings-folder-body">
+                    <p className="settings-group-label">Background reminders</p>
+                    <Toggle
+                      label="Desktop pop-ups"
+                      hint={
+                        !supported
+                          ? 'Not supported in this browser'
+                          : notifStatus === 'denied'
+                            ? 'Blocked in browser settings'
+                            : 'Reminds you at 20, 35, 50 min and high strain'
+                      }
+                      on={reminders.notifications && notifStatus === 'granted'}
+                      disabled={!supported || notifStatus === 'denied'}
+                      onChange={handleToggleNotifs}
+                    />
+                    <Toggle
+                      label="Soft bell chime"
+                      hint="Plays a gentle tone when a break is due"
+                      on={reminders.bell}
+                      onChange={() => setReminders((r) => ({ ...r, bell: !r.bell }))}
+                    />
+
+                    <p className="settings-group-label">Sensory comfort</p>
+                    <Toggle
+                      label="Pause animations"
+                      hint="Stops pulsing, drifting, and motion across Amber"
+                      on={shield.pauseMotion}
+                      onChange={() =>
+                        setShield((s) => ({ ...s, pauseMotion: !s.pauseMotion }))
+                      }
+                    />
+                    <Toggle
+                      label="Glare guard"
+                      hint="Softens brightness and flags late-night glare"
+                      on={shield.glareGuard}
+                      onChange={() =>
+                        setShield((s) => ({ ...s, glareGuard: !s.glareGuard }))
+                      }
+                    />
+
+                    <p className="settings-group-label">Appearance</p>
+                    <div className="row">
+                      <div>
+                        <p className="row-title">Theme</p>
+                        <p className="row-hint">{THEMES[themeKey].name}</p>
+                      </div>
+                      <div className="swatches" role="radiogroup" aria-label="Theme">
+                        {Object.entries(THEMES).map(([key, t]) => (
+                          <button
+                            key={key}
+                            type="button"
+                            role="radio"
+                            aria-checked={key === themeKey}
+                            aria-label={t.name}
+                            title={t.name}
+                            className={`swatch ${key === themeKey ? 'sel' : ''}`}
+                            style={{
+                              background: `linear-gradient(135deg, ${t.green.bg2} 0 34%, ${t.yellow.bg2} 34% 67%, ${t.red.bg2} 67%)`,
+                            }}
+                            onClick={() => chooseTheme(key)}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <p className="os-tip">
+                      For system-wide screen tinting across other apps, pair Amber with{' '}
+                      <strong>Windows Night light</strong> (Win + A).
+                    </p>
+                  </div>
+                )}
+              </section>
             </section>
           </div>
         </main>
@@ -473,6 +562,7 @@ export default function App() {
       <footer className="site-footer">
         Amber supports wellbeing and does not diagnose or treat any condition. Everything runs on your device and nothing is uploaded.
       </footer>
+
       {toast && (
         <div className="amber-toast" role="status" aria-live="polite">
           <span className="toast-orb" aria-hidden="true" />
@@ -497,7 +587,6 @@ export default function App() {
           </div>
         </div>
       )}
-
     </div>
   )
 }
