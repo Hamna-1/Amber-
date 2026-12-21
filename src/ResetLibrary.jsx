@@ -1,101 +1,87 @@
 import { useState } from 'react'
 import { CATEGORIES, EXERCISES, durationOf } from './exercises.js'
+import CategoryIcon from './CategoryIcon.jsx'
+import BackButton from './BackButton.jsx'
+import SuggestionCard from './SuggestionCard.jsx'
 
-function Icon({ category }) {
-  const p = {
-    viewBox: '0 0 40 40',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 2.4,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    'aria-hidden': true,
-  }
-  switch (category) {
-    case 'breathing':
-      return (
-        <svg {...p}>
-          <path d="M20 33 C12 26 12 14 20 6 C28 14 28 26 20 33 Z" />
-          <path d="M20 33 C9 30 5 19 8 12 C14 15 18 23 20 33 Z" />
-          <path d="M20 33 C31 30 35 19 32 12 C26 15 22 23 20 33 Z" />
-        </svg>
-      )
-    case 'eyes':
-      return (
-        <svg {...p}>
-          <path d="M4 20 Q20 6 36 20 Q20 34 4 20 Z" />
-          <circle cx="20" cy="20" r="5" />
-        </svg>
-      )
-    case 'neck':
-      return (
-        <svg {...p}>
-          <circle cx="20" cy="12" r="6" />
-          <path d="M7 35 Q7 22 20 22 Q33 22 33 35" />
-        </svg>
-      )
-    case 'back':
-      return (
-        <svg {...p}>
-          <path d="M18 5 Q26 12 21 20 Q16 28 22 35" />
-          <circle cx="18" cy="8" r="2.4" fill="currentColor" stroke="none" />
-          <circle cx="23" cy="15" r="2.4" fill="currentColor" stroke="none" />
-          <circle cx="19" cy="23" r="2.4" fill="currentColor" stroke="none" />
-          <circle cx="20" cy="31" r="2.4" fill="currentColor" stroke="none" />
-        </svg>
-      )
-    default:
-      return (
-        <svg {...p}>
-          <path d="M11 21 V11 M17 19 V7 M23 19 V8 M29 21 V12" />
-          <path d="M11 21 Q11 35 21 35 Q31 35 31 25 L35 19" />
-        </svg>
-      )
-  }
-}
+export default function ResetLibrary({ suggestion, onPick, onBack }) {
+  const [activeCat, setActiveCat] = useState('all')
+  const sug = suggestion && suggestion.urgent ? suggestion : null
+  const tabs = [{ id: 'all', name: 'All resets' }, ...CATEGORIES]
 
-export default function ResetLibrary({ onPick, onBack }) {
-  const [cat, setCat] = useState('all')
-  const tabs = [{ id: 'all', name: 'All' }, ...CATEGORIES]
-  const list = cat === 'all' ? EXERCISES : EXERCISES.filter((e) => e.category === cat)
+  const visibleCategories =
+    activeCat === 'all' ? CATEGORIES : CATEGORIES.filter((c) => c.id === activeCat)
 
   return (
     <section className="library">
-      <div className="lib-head">
-        <h2 className="lib-title">Choose a reset</h2>
-        <p className="lib-sub">Pick what your body needs right now.</p>
+      <div className="topbar">
+        <BackButton onClick={onBack} label="Home" />
       </div>
 
-      <div className="tabs" role="tablist" aria-label="Reset categories">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={cat === t.id}
-            className={`tab ${cat === t.id ? 'sel' : ''}`}
-            onClick={() => setCat(t.id)}
-          >
-            {t.name}
-          </button>
-        ))}
+      <div className="lib-top-grid">
+        <div className="lib-head">
+          <h2 className="lib-title">Choose a reset</h2>
+          <p className="lib-sub">Pick what your body needs right now.</p>
+
+          <div className="cat-pills" role="tablist" aria-label="Filter resets by category">
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={activeCat === t.id}
+                className={`cat-pill ${activeCat === t.id ? 'sel' : ''}`}
+                onClick={() => setActiveCat(t.id)}
+              >
+                {t.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {sug && <SuggestionCard suggestion={sug} onStart={onPick} />}
       </div>
 
-      <div className="tiles">
-        {list.map((e) => (
-          <button key={e.id} type="button" className="tile" onClick={() => onPick(e)}>
-            <span className="tile-icon">
-              <Icon category={e.category} />
-            </span>
-            <span className="tile-name">{e.name}</span>
-            <span className="tile-blurb">{e.blurb}</span>
-            <span className="tile-dur">{durationOf(e)} sec</span>
-          </button>
-        ))}
-      </div>
+      <div className="lib-groups">
+        {visibleCategories.map((cat) => {
+          const items = EXERCISES.filter((e) => e.category === cat.id)
+          return (
+            <section className="cat-group" key={cat.id}>
+              <div className="cat-group-head">
+                <h3 className="cat-group-title">{cat.name}</h3>
+                <span className="cat-group-count">
+                  {items.length} {items.length === 1 ? 'exercise' : 'exercises'}
+                </span>
+              </div>
 
-      <div className="lib-back">
-        <button type="button" className="quiet" onClick={onBack}>Back</button>
+              <div className="reset-grid">
+                {items.map((e) => (
+                  <button
+                    key={e.id}
+                    type="button"
+                    className={`rcard ${sug && sug.exercise.id === e.id ? 'is-suggested' : ''}`}
+                    onClick={() => onPick(e)}
+                  >
+                    <div className="rcard-top">
+                      <span className="rcard-icon">
+                        <CategoryIcon category={e.category} />
+                      </span>
+                      {sug && sug.exercise.id === e.id && (
+                        <span className="rcard-badge">Suggested</span>
+                      )}
+                    </div>
+                    <span className="rcard-name">{e.name}</span>
+                    <span className="rcard-blurb">{e.blurb}</span>
+                    <span className="rcard-foot">
+                      <span className="rcard-dur">{durationOf(e)} sec</span>
+                      <span className="rcard-go">Start →</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )
+        })}
       </div>
     </section>
   )

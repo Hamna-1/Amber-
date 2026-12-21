@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import Visual from './visuals.jsx'
+import BackButton from './BackButton.jsx'
 import { durationOf } from './exercises.js'
 
 export default function ResetPlayer({ exercise, onDone, onStop }) {
@@ -26,10 +27,15 @@ export default function ResetPlayer({ exercise, onDone, onStop }) {
   }
 
   const left = Math.max(0, total - elapsed)
-    const bodyMove = ['neck', 'back', 'hands'].includes(exercise.category)
+  const bodyMove = ['neck', 'back', 'hands'].includes(exercise.category)
 
   return (
     <section className="player">
+      <div className="topbar">
+        <BackButton onClick={onStop} label="Library" />
+        <p className="topbar-name">{exercise.name}</p>
+      </div>
+
       <div className="stage">
         <Visual type={exercise.visual} variant={step.variant} />
       </div>
@@ -43,8 +49,6 @@ export default function ResetPlayer({ exercise, onDone, onStop }) {
       </div>
       <p className="time">{left} seconds left</p>
       {bodyMove && <p className="note">Move gently and stop if anything hurts.</p>}
-
-      <button type="button" className="quiet" onClick={onStop}>Stop</button>
     </section>
   )
 }
