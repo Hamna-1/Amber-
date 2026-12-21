@@ -1,122 +1,203 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useState, useEffect, useCallback } from 'react'
+import Lily from './Lily.jsx'
+import { THEMES, themeVars } from './themes.js'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const RADIUS = 88
+const RING = 2 * Math.PI * RADIUS
+const PHASES = ['Breathe in', 'Hold', 'Breathe out', 'Hold']
+
+const LEVELS = {
+  green: { label: 'Rested', msg: "You're in a good rhythm. Keep it steady." },
+  yellow: { label: 'Strain building', msg: 'A one-minute reset now will help.' },
+  red: { label: 'High strain', msg: 'Calm Mode is on. Take a break when you can.' },
+}
+
+function getStrain(activeSeconds) {
+  const hour = new Date().getHours()
+  const lateBonus = hour >= 22 || hour < 5 ? 15 : 0
+  const effectiveMinutes = activeSeconds / 60 + lateBonus
+  const score = Math.min(100, Math.round((effectiveMinutes / 90) * 100))
+  const level = score < 40 ? 'green' : score < 70 ? 'yellow' : 'red'
+  return { score, level, lateBonus }
+}
+
+function formatTime(totalSeconds) {
+  const m = Math.floor(totalSeconds / 60)
+  const s = totalSeconds % 60
+  return `${m}:${String(s).padStart(2, '0')}`
+}
+
+function BreathingReset({ onDone }) {
+  const [left, setLeft] = useState(60)
+
+  useEffect(() => {
+    if (left <= 0) {
+      onDone()
+      return
+    }
+    const id = setTimeout(() => setLeft((l) => l - 1), 1000)
+    return () => clearTimeout(id)
+  }, [left, onDone])
+
+  const phase = PHASES[Math.floor((60 - left) / 4) % 4]
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <section className="breath">
+      <Lily />
+      <p className="phase" aria-live="polite">{phase}</p>
+      <p className="time">{left} seconds left</p>
+      <button type="button" className="quiet" onClick={onDone}>Skip reset</button>
+    </section>
   )
 }
 
-export default App
+function Toggle({ label, hint, on, onChange, disabled }) {
+  return (
+    <div className="row">
+      <div>
+        <p className="row-title">{label}</p>
+        <p className="row-hint">{hint}</p>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        aria-label={label}
+        className={`switch ${on ? 'on' : ''}`}
+        onClick={onChange}
+        disabled={disabled}
+      >
+        <span />
+      </button>
+    </div>
+  )
+}
+
+export default function App() {
+  const [activeSeconds, setActiveSeconds] = useState(0)
+  const [demoSpeed, setDemoSpeed] = useState(false)
+  const [manualCalm, setManualCalm] = useState(false)
+  const [resting, setResting] = useState(false)
+  const [themeKey, setThemeKey] = useState(() => {
+    try {
+      const saved = localStorage.getItem('amber-theme')
+      return saved && THEMES[saved] ? saved : 'honey'
+    } catch {
+      return 'honey'
+    }
+  })
+
+  const chooseTheme = (key) => {
+    setThemeKey(key)
+    try {
+      localStorage.setItem('amber-theme', key)
+    } catch {
+      // storage unavailable: the theme still changes for this visit
+    }
+  }
+
+  useEffect(() => {
+    if (resting) return
+    const id = setInterval(() => {
+      setActiveSeconds((s) => s + (demoSpeed ? 60 : 1))
+    }, 1000)
+    return () => clearInterval(id)
+  }, [demoSpeed, resting])
+
+  const { score, level, lateBonus } = getStrain(activeSeconds)
+  const calm = manualCalm || level === 'red'
+
+  const finishReset = useCallback(() => {
+    setResting(false)
+    setActiveSeconds(0)
+  }, [])
+
+  return (
+    <div className="app" data-calm={calm} style={themeVars(themeKey, level, calm)}>
+      <header className="col">
+        <h1 className="logo">Amber</h1>
+        <p className="tagline">Warm, adaptive protection before fatigue hits.</p>
+      </header>
+
+      {resting ? (
+        <BreathingReset onDone={finishReset} />
+      ) : (
+        <main className="col">
+          <section className="hero">
+            <div className="orb">
+              <div className="glow" />
+              <div className="disc" />
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle className="track" cx="100" cy="100" r={RADIUS} />
+                <circle
+                  className="arc"
+                  cx="100"
+                  cy="100"
+                  r={RADIUS}
+                  strokeDasharray={RING}
+                  strokeDashoffset={RING * (1 - score / 100)}
+                />
+              </svg>
+              <div className="readout">
+                <span className="score">{score}</span>
+                <span className="state">{LEVELS[level].label}</span>
+              </div>
+            </div>
+
+            <p className="msg" aria-live="polite">{LEVELS[level].msg}</p>
+            <p className="time">Active for {formatTime(activeSeconds)}</p>
+            {lateBonus > 0 && <p className="note">Late hours are adding extra strain.</p>}
+          </section>
+
+          <button type="button" className="primary" onClick={() => setResting(true)}>
+            Take a 60-second reset
+          </button>
+
+          <section className="settings">
+            <div className="row">
+              <div>
+                <p className="row-title">Theme</p>
+                <p className="row-hint">{THEMES[themeKey].name}</p>
+              </div>
+              <div className="swatches" role="radiogroup" aria-label="Theme">
+                {Object.entries(THEMES).map(([key, t]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    role="radio"
+                    aria-checked={key === themeKey}
+                    aria-label={t.name}
+                    title={t.name}
+                    className={`swatch ${key === themeKey ? 'sel' : ''}`}
+                    style={{
+                      background: `linear-gradient(135deg, ${t.green.bg2} 0 34%, ${t.yellow.bg2} 34% 67%, ${t.red.bg2} 67%)`,
+                    }}
+                    onClick={() => chooseTheme(key)}
+                  />
+                ))}
+              </div>
+            </div>
+            <Toggle
+              label="Calm Mode"
+              hint={level === 'red' ? 'Always on at high strain' : 'Warms and dims the screen'}
+              on={calm}
+              disabled={level === 'red'}
+              onChange={() => setManualCalm(!manualCalm)}
+            />
+            <Toggle
+              label="Demo speed"
+              hint="Runs time 60 times faster for presentations"
+              on={demoSpeed}
+              onChange={() => setDemoSpeed(!demoSpeed)}
+            />
+          </section>
+        </main>
+      )}
+
+      <footer className="col">
+        Amber supports wellbeing and does not diagnose or treat any condition. Everything runs on your device and nothing is uploaded.
+      </footer>
+    </div>
+  )
+}
