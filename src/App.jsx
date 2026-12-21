@@ -1,11 +1,12 @@
 import { useState, useEffect, useCallback } from 'react'
-import Lily from './Lily.jsx'
+import ResetLibrary from './ResetLibrary.jsx'
+import ResetPlayer from './ResetPlayer.jsx'
 import { THEMES, themeVars } from './themes.js'
 import './App.css'
+import './resets.css'
 
 const RADIUS = 88
 const RING = 2 * Math.PI * RADIUS
-const PHASES = ['Breathe in', 'Hold', 'Breathe out', 'Hold']
 
 const LEVELS = {
   green: { label: 'Rested', msg: "You're in a good rhythm. Keep it steady." },
@@ -26,30 +27,6 @@ function formatTime(totalSeconds) {
   const m = Math.floor(totalSeconds / 60)
   const s = totalSeconds % 60
   return `${m}:${String(s).padStart(2, '0')}`
-}
-
-function BreathingReset({ onDone }) {
-  const [left, setLeft] = useState(60)
-
-  useEffect(() => {
-    if (left <= 0) {
-      onDone()
-      return
-    }
-    const id = setTimeout(() => setLeft((l) => l - 1), 1000)
-    return () => clearTimeout(id)
-  }, [left, onDone])
-
-  const phase = PHASES[Math.floor((60 - left) / 4) % 4]
-
-  return (
-    <section className="breath">
-      <Lily />
-      <p className="phase" aria-live="polite">{phase}</p>
-      <p className="time">{left} seconds left</p>
-      <button type="button" className="quiet" onClick={onDone}>Skip reset</button>
-    </section>
-  )
 }
 
 function Toggle({ label, hint, on, onChange, disabled }) {
@@ -78,7 +55,9 @@ export default function App() {
   const [activeSeconds, setActiveSeconds] = useState(0)
   const [demoSpeed, setDemoSpeed] = useState(false)
   const [manualCalm, setManualCalm] = useState(false)
-  const [resting, setResting] = useState(false)
+  const [view, setView] = useState('home')
+  const [exercise, setExercise] = useState(null)
+  const [doneMsg, setDoneMsg] = useState('')
   const [themeKey, setThemeKey] = useState(() => {
     try {
       const saved = localStorage.getItem('amber-theme')
@@ -98,20 +77,32 @@ export default function App() {
   }
 
   useEffect(() => {
-    if (resting) return
+    if (view !== 'home') return
     const id = setInterval(() => {
       setActiveSeconds((s) => s + (demoSpeed ? 60 : 1))
     }, 1000)
     return () => clearInterval(id)
-  }, [demoSpeed, resting])
+  }, [demoSpeed, view])
+
+  useEffect(() => {
+    if (!doneMsg) return
+    const id = setTimeout(() => setDoneMsg(''), 6000)
+    return () => clearTimeout(id)
+  }, [doneMsg])
 
   const { score, level, lateBonus } = getStrain(activeSeconds)
   const calm = manualCalm || level === 'red'
 
-  const finishReset = useCallback(() => {
-    setResting(false)
+  const pickExercise = (e) => {
+    setExercise(e)
+    setView('player')
+  }
+
+  const finishExercise = useCallback(() => {
     setActiveSeconds(0)
-  }, [])
+    setDoneMsg(`${exercise ? exercise.name : 'Reset'} complete. Your active time has restarted.`)
+    setView('home')
+  }, [exercise])
 
   return (
     <div className="app" data-calm={calm} style={themeVars(themeKey, level, calm)}>
@@ -120,9 +111,19 @@ export default function App() {
         <p className="tagline">Warm, adaptive protection before fatigue hits.</p>
       </header>
 
-      {resting ? (
-        <BreathingReset onDone={finishReset} />
-      ) : (
+      {view === 'library' && (
+        <ResetLibrary onPick={pickExercise} onBack={() => setView('home')} />
+      )}
+
+      {view === 'player' && exercise && (
+        <ResetPlayer
+          exercise={exercise}
+          onDone={finishExercise}
+          onStop={() => setView('library')}
+        />
+      )}
+
+      {view === 'home' && (
         <main className="col">
           <section className="hero">
             <div className="orb">
@@ -148,10 +149,11 @@ export default function App() {
             <p className="msg" aria-live="polite">{LEVELS[level].msg}</p>
             <p className="time">Active for {formatTime(activeSeconds)}</p>
             {lateBonus > 0 && <p className="note">Late hours are adding extra strain.</p>}
+            {doneMsg && <p className="note done">{doneMsg}</p>}
           </section>
 
-          <button type="button" className="primary" onClick={() => setResting(true)}>
-            Take a 60-second reset
+          <button type="button" className="primary" onClick={() => setView('library')}>
+            Take a reset
           </button>
 
           <section className="settings">
