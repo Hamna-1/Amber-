@@ -1,12 +1,19 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import ResetLibrary from './ResetLibrary.jsx'
 import ResetPlayer from './ResetPlayer.jsx'
 import SuggestionCard from './SuggestionCard.jsx'
 import MigrainePanel from './MigrainePanel.jsx'
 import SensoryShield from './SensoryShield.jsx'
+import RemindersCard from './RemindersCard.jsx'
 import { EXERCISES } from './exercises.js'
 import { getSuggestion } from './suggest.js'
 import { loadLogs, saveLogs, createLog, hasRecentHeadache, makeDemoLogs } from './logs.js'
+import {
+  playSoftBell,
+  notificationsSupported,
+  requestNotificationPermission,
+  sendBreakNotification,
+} from './companion.js'
 import { THEMES, themeVars } from './themes.js'
 import './App.css'
 import './resets.css'
@@ -17,14 +24,16 @@ import './shield.css'
 const RADIUS = 88
 const RING = 2 * Math.PI * RADIUS
 const SHIELD_KEY = 'amber-shield'
+const REMINDERS_KEY = 'amber-reminders'
 const DEFAULT_SHIELD = { tint: 0, pauseMotion: false, glareGuard: false }
+const DEFAULT_REMINDERS = { notifications: false, bell: true }
 
-function loadShield() {
+function loadJson(key, fallback) {
   try {
-    const raw = localStorage.getItem(SHIELD_KEY)
-    return raw ? { ...DEFAULT_SHIELD, ...JSON.parse(raw) } : DEFAULT_SHIELD
+    const raw = localStorage.getItem(key)
+    return raw ? { ...fallback, ...JSON.parse(raw) } : fallback
   } catch {
-    return DEFAULT_SHIELD
+    return fallback
   }
 }
 
@@ -86,8 +95,16 @@ export default function App() {
   const [view, setView] = useState('home')
   const [exercise, setExercise] = useState(null)
   const [doneMsg, setDoneMsg] = useState('')
+  const [toast, setToast] = useState(null)
   const [logs, setLogs] = useState(() => loadLogs())
-  const [shield, setShield] = useState(() => loadShield())
+  const [shield, setShield] = useState(() => loadJson(SHIELD_KEY, DEFAULT_SHIELD))
+  const [reminders, setReminders] = useState(() => loadJson(REMINDERS_KEY, DEFAULT_REMINDERS))
+  const [notifStatus, setNotifStatus] = useState(() =>
+    notificationsSupported() ? Notification.permission : 'unsupported'
+  )
+  const notifiedMilestones = useRef(new Set())
+  const lastTickRef = useRef(Date.now())
+
   const [themeKey, setThemeKey] = useState(() => {
     try {
       const saved = localStorage.getItem('amber-theme')
@@ -102,7 +119,7 @@ export default function App() {
     try {
       localStorage.setItem('amber-theme', key)
     } catch {
-      // storage unavailable: the theme still changes for this visit
+      // storage unavailable
     }
   }
 
@@ -119,9 +136,22 @@ export default function App() {
   }, [shield])
 
   useEffect(() => {
+    try {
+      localStorage.setItem(REMINDERS_KEY, JSON.stringify(reminders))
+    } catch {
+      // storage unavailable
+    }
+  }, [reminders])
+
+  // Real-time delta timer so background tab throttling doesn't slow down tracking
+  useEffect(() => {
+    lastTickRef.current = Date.now()
     if (view !== 'home') return
     const id = setInterval(() => {
-      setActiveSeconds((s) => s + (demoSpeed ? 60 : 1))
+      const now = Date.now()
+      const deltaSec = Math.max(1, Math.round((now - lastTickRef.current) / 1000))
+      lastTickRef.current = now
+      setActiveSeconds((s) => s + (demoSpeed ? 60 : deltaSec))
     }, 1000)
     return () => clearInterval(id)
   }, [demoSpeed, view])
@@ -143,6 +173,41 @@ export default function App() {
     recentHeadache,
   })
 
+  // Live browser tab title so users can glance at strain from other tabs
+  useEffect(() => {
+    const label = level === 'red' ? 'High strain' : level === 'yellow' ? 'Building' : 'Rested'
+    document.title = `${score} · ${label} — Amber`
+  }, [score, level])
+
+  // Trigger soft bell and desktop notification once per break milestone
+  useEffect(() => {
+    if (view !== 'home') return
+    const minutes = Math.floor(activeSeconds / 60)
+    let milestone = null
+
+    if (level === 'red') milestone = 'red'
+    else if (minutes >= 50) milestone = '50m'
+    else if (minutes >= 35) milestone = '35m'
+    else if (minutes >= 20) milestone = '20m'
+
+    if (!milestone || notifiedMilestones.current.has(milestone)) return
+    notifiedMilestones.current.add(milestone)
+
+    if (reminders.bell) playSoftBell()
+    setToast({
+      title: suggestion.exercise.name,
+      body: suggestion.reason,
+      exercise: suggestion.exercise,
+    })
+    if (reminders.notifications && notifStatus === 'granted') {
+      sendBreakNotification({
+        title: `Amber · Try ${suggestion.exercise.name}`,
+        body: suggestion.reason,
+        onClick: () => setView('home'),
+      })
+    }
+  }, [activeSeconds, level, view, reminders, notifStatus, suggestion])
+
   const since = demoSpeed ? null : formatClock(startedAt)
 
   const pickExercise = (e) => {
@@ -153,9 +218,26 @@ export default function App() {
   const finishExercise = useCallback(() => {
     setActiveSeconds(0)
     setStartedAt(new Date())
+    notifiedMilestones.current.clear()
     setDoneMsg(`${exercise ? exercise.name : 'Reset'} complete. Your active time has restarted.`)
     setView('home')
   }, [exercise])
+
+  const handleToggleNotifs = async () => {
+    if (reminders.notifications) {
+      setReminders((r) => ({ ...r, notifications: false }))
+      return
+    }
+    const perm = await requestNotificationPermission()
+    setNotifStatus(perm)
+    if (perm === 'granted') {
+      setReminders((r) => ({ ...r, notifications: true }))
+      sendBreakNotification({
+        title: 'Amber reminders are on',
+        body: 'You will get gentle break prompts even in other tabs.',
+      })
+    }
+  }
 
   const logMoment = (type) => {
     const entry = createLog({ type, activeSeconds, score, calm })
@@ -195,7 +277,6 @@ export default function App() {
       data-pause-motion={shield.pauseMotion}
       style={themeVars(themeKey, level, calm)}
     >
-      {/* Click-through warm tint overlay */}
       <div
         className="tint-overlay"
         aria-hidden="true"
@@ -325,6 +406,20 @@ export default function App() {
                 </div>
               </section>
 
+              <RemindersCard
+                reminders={reminders}
+                notifStatus={notifStatus}
+                onToggleNotifs={handleToggleNotifs}
+                onToggleBell={() => setReminders((r) => ({ ...r, bell: !r.bell }))}
+                onTestBell={playSoftBell}
+                onTestNotif={() =>
+                  sendBreakNotification({
+                    title: `Amber · Try ${suggestion.exercise.name}`,
+                    body: suggestion.reason,
+                  })
+                }
+              />
+
               <SensoryShield
                 shield={shield}
                 onChange={setShield}
@@ -378,6 +473,31 @@ export default function App() {
       <footer className="site-footer">
         Amber supports wellbeing and does not diagnose or treat any condition. Everything runs on your device and nothing is uploaded.
       </footer>
+      {toast && (
+        <div className="amber-toast" role="status" aria-live="polite">
+          <span className="toast-orb" aria-hidden="true" />
+          <div className="toast-copy">
+            <p className="toast-title">{toast.title}</p>
+            <p className="toast-body">{toast.body}</p>
+          </div>
+          <div className="toast-actions">
+            <button
+              type="button"
+              className="toast-go"
+              onClick={() => {
+                pickExercise(toast.exercise)
+                setToast(null)
+              }}
+            >
+              Start →
+            </button>
+            <button type="button" className="toast-dismiss" onClick={() => setToast(null)}>
+              Later
+            </button>
+          </div>
+        </div>
+      )}
+
     </div>
   )
 }

@@ -130,3 +130,99 @@
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
+.reminder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.os-tip {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  opacity: 0.68;
+}
+/* ---------- Pretty in-app break toast ---------- */
+.amber-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--disc) 94%, var(--accent) 6%);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.35), 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  animation: toast-in 0.35s ease;
+}
+
+.toast-orb {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.toast-copy {
+  flex: 1;
+  text-align: left;
+}
+
+.toast-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.toast-body {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  opacity: 0.78;
+}
+
+.toast-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toast-go {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.toast-dismiss {
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.72rem;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
