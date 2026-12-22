@@ -544,4 +544,107 @@
     transition: none !important;
   }
 }
+/* ---------- Head massage animations ---------- */
+.hm-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hmPulse 2.4s ease-in-out infinite;
+}
+
+.hm-tip {
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 2;
+  opacity: 0.92;
+}
+
+.hm-tip-2 {
+  opacity: 0.65;
+}
+
+.head-temples.var-back .hm-finger-l,
+.head-temples.var-back .hm-finger-r {
+  animation: hmCircleBack 2.6s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.head-temples.var-forward .hm-finger-l,
+.head-temples.var-forward .hm-finger-r {
+  animation: hmCircleFwd 2.6s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.head-brow.var-sweep .hm-sweep-l {
+  animation: hmSweepL 2.8s ease-in-out infinite;
+}
+
+.head-brow.var-sweep .hm-sweep-r {
+  animation: hmSweepR 2.8s ease-in-out infinite;
+}
+
+.head-brow.var-press .hm-sweep-l,
+.head-brow.var-press .hm-sweep-r {
+  animation: hmPulse 2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.head-base.var-press .hm-base-press {
+  animation: hmPressUp 2.2s ease-in-out infinite;
+}
+
+.head-base.var-nod .hm-head-nod {
+  animation: hmNod 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@keyframes hmPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.3; }
+  50% { transform: scale(1.16); opacity: 0.72; }
+}
+
+@keyframes hmCircleBack {
+  0%   { transform: translate(0, -6px); }
+  25%  { transform: translate(6px, 0); }
+  50%  { transform: translate(0, 6px); }
+  75%  { transform: translate(-6px, 0); }
+  100% { transform: translate(0, -6px); }
+}
+
+@keyframes hmCircleFwd {
+  0%   { transform: translate(0, -6px); }
+  25%  { transform: translate(-6px, 0); }
+  50%  { transform: translate(0, 6px); }
+  75%  { transform: translate(6px, 0); }
+  100% { transform: translate(0, -6px); }
+}
+
+@keyframes hmSweepL {
+  0%   { transform: translate(0, 0); opacity: 0.95; }
+  75%  { transform: translate(-34px, 4px); opacity: 0.95; }
+  100% { transform: translate(-34px, 4px); opacity: 0.1; }
+}
+
+@keyframes hmSweepR {
+  0%   { transform: translate(0, 0); opacity: 0.95; }
+  75%  { transform: translate(34px, 4px); opacity: 0.95; }
+  100% { transform: translate(34px, 4px); opacity: 0.1; }
+}
+
+@keyframes hmPressUp {
+  0%, 100% { transform: translateY(3px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes hmNod {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(5px) scaleY(0.985); }
+}
 

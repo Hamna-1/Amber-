@@ -149,6 +149,245 @@ function Palming({ variant }) {
   )
 }
 
+/* ---------- Hijab Female Head Massage Visuals — NEW & BEAUTIFUL ---------- */
+function TempleMassage({ variant }) {
+  return (
+    <svg
+      className={`viz head-viz head-temples var-${variant || 'hold'}`}
+      viewBox="0 0 280 230"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="hijabGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.35" />
+          <stop offset="40%" stopColor="var(--accent)" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.12" />
+        </linearGradient>
+      </defs>
+      <circle cx="140" cy="115" r="92" className="v-aura" />
+
+      {/* Background/Back folds of Hijab */}
+      <path
+        d="M72 226 Q60 174 140 170 Q220 174 208 226 Z"
+        fill="var(--panel)"
+        stroke="var(--accent)"
+        strokeWidth="1.5"
+        opacity="0.85"
+      />
+
+      {/* Shoulders & Hijab Chest Drape */}
+      <path
+        d="M68 226 Q86 166 140 162 Q194 166 212 226 Z"
+        fill="url(#hijabGrad)"
+        stroke="var(--accent)"
+        strokeWidth="1.8"
+      />
+
+      {/* Hijab Hood / Outer Wrap */}
+      <path
+        d="M86 112 Q80 34 140 32 Q200 34 194 112 Q190 158 140 178 Q90 158 86 112 Z"
+        fill="var(--panel)"
+        stroke="var(--accent)"
+        strokeWidth="2.2"
+      />
+
+      {/* Elegant Hijab Front Drape Fold */}
+      <path
+        d="M98 148 Q140 184 182 148 Q192 196 140 220 Q88 196 98 148 Z"
+        fill="url(#hijabGrad)"
+        stroke="var(--accent)"
+        strokeWidth="1.4"
+        opacity="0.9"
+      />
+
+      {/* Hijab inner folds / pleat shadows */}
+      <path d="M140 32 Q105 38 92 84 Q120 48 140 46 Q160 48 188 84 Q175 38 140 32 Z" fill="var(--accent)" opacity="0.12" />
+      <path d="M88 116 Q108 152 140 178" fill="none" stroke="var(--accent)" strokeWidth="1.5" opacity="0.3" />
+      <path d="M192 116 Q172 152 140 178" fill="none" stroke="var(--accent)" strokeWidth="1.5" opacity="0.3" />
+
+      {/* Serene Female Face Cutout */}
+      <ellipse cx="140" cy="112" rx="42" ry="50" className="v-skin" />
+
+      {/* Hijab Inner Cap / Underscarf peak */}
+      <path d="M106 74 Q140 64 174 74 Q140 56 106 74 Z" fill="var(--accent)" opacity="0.45" />
+
+      {/* Beautiful serene facial features */}
+      {/* Peaceful closed eyes with long curved lashes */}
+      <path d="M112 114 Q121 119 130 114" fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="round" opacity="0.75" />
+      <path d="M108 112 Q112 111 114 114" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+      <path d="M128 112 Q132 111 134 114" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+
+      <path d="M150 114 Q159 119 168 114" fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="round" opacity="0.75" />
+      <path d="M146 112 Q150 111 152 114" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+      <path d="M166 112 Q170 111 172 114" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+
+      {/* Delicate Eyebrows */}
+      <path d="M108 100 Q121 95 132 99" fill="none" stroke="var(--ink)" strokeWidth="1.8" strokeLinecap="round" opacity="0.55" />
+      <path d="M148 99 Q159 95 172 100" fill="none" stroke="var(--ink)" strokeWidth="1.8" strokeLinecap="round" opacity="0.55" />
+
+      {/* Soft blush & tranquil smile */}
+      <circle cx="112" cy="125" r="6" fill="var(--accent)" opacity="0.22" />
+      <circle cx="168" cy="125" r="6" fill="var(--accent)" opacity="0.22" />
+      <path d="M131 138 Q140 143 149 138" className="v-smile" />
+
+      {/* Temple pulse rings */}
+      <circle cx="94" cy="102" r="14" className="hm-ring hm-ring-l" />
+      <circle cx="186" cy="102" r="14" className="hm-ring hm-ring-r" />
+
+      {/* Guide circles */}
+      <circle cx="94" cy="102" r="20" className="v-guide" strokeDasharray="4 5" />
+      <circle cx="186" cy="102" r="20" className="v-guide" strokeDasharray="4 5" />
+
+      {/* Left & Right Fingertips circling the temples */}
+      <g className="hm-finger-l">
+        <circle cx="94" cy="102" r="7" className="hm-tip" />
+        <circle cx="84" cy="109" r="5.5" className="hm-tip hm-tip-2" />
+      </g>
+      <g className="hm-finger-r">
+        <circle cx="186" cy="102" r="7" className="hm-tip" />
+        <circle cx="196" cy="109" r="5.5" className="hm-tip hm-tip-2" />
+      </g>
+    </svg>
+  )
+}
+
+function BrowSweep({ variant }) {
+  return (
+    <svg
+      className={`viz head-viz head-brow var-${variant || 'sweep'}`}
+      viewBox="0 0 280 230"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="hijabGrad2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.35" />
+          <stop offset="40%" stopColor="var(--accent)" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.12" />
+        </linearGradient>
+      </defs>
+      <circle cx="140" cy="115" r="92" className="v-aura" />
+
+      {/* Background/Back folds of Hijab */}
+      <path
+        d="M72 226 Q60 174 140 170 Q220 174 208 226 Z"
+        fill="var(--panel)"
+        stroke="var(--accent)"
+        strokeWidth="1.5"
+        opacity="0.85"
+      />
+
+      {/* Shoulders & Hijab Chest Drape */}
+      <path
+        d="M68 226 Q86 166 140 162 Q194 166 212 226 Z"
+        fill="url(#hijabGrad2)"
+        stroke="var(--accent)"
+        strokeWidth="1.8"
+      />
+
+      {/* Hijab Hood / Outer Wrap */}
+      <path
+        d="M86 112 Q80 34 140 32 Q200 34 194 112 Q190 158 140 178 Q90 158 86 112 Z"
+        fill="var(--panel)"
+        stroke="var(--accent)"
+        strokeWidth="2.2"
+      />
+
+      {/* Elegant Hijab Front Drape Fold */}
+      <path
+        d="M98 148 Q140 184 182 148 Q192 196 140 220 Q88 196 98 148 Z"
+        fill="url(#hijabGrad2)"
+        stroke="var(--accent)"
+        strokeWidth="1.4"
+        opacity="0.9"
+      />
+
+      {/* Hijab inner folds / pleat shadows */}
+      <path d="M140 32 Q105 38 92 84 Q120 48 140 46 Q160 48 188 84 Q175 38 140 32 Z" fill="var(--accent)" opacity="0.12" />
+      <path d="M88 116 Q108 152 140 178" fill="none" stroke="var(--accent)" strokeWidth="1.5" opacity="0.3" />
+      <path d="M192 116 Q172 152 140 178" fill="none" stroke="var(--accent)" strokeWidth="1.5" opacity="0.3" />
+
+      {/* Serene Female Face Cutout */}
+      <ellipse cx="140" cy="112" rx="42" ry="50" className="v-skin" />
+
+      {/* Hijab Inner Cap / Underscarf peak */}
+      <path d="M106 74 Q140 64 174 74 Q140 56 106 74 Z" fill="var(--accent)" opacity="0.45" />
+
+      {/* Beautiful serene facial features */}
+      {/* Peaceful closed eyes with long curved lashes */}
+      <path d="M112 114 Q121 119 130 114" fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="round" opacity="0.75" />
+      <path d="M108 112 Q112 111 114 114" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+      <path d="M128 112 Q132 111 134 114" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+
+      <path d="M150 114 Q159 119 168 114" fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="round" opacity="0.75" />
+      <path d="M146 112 Q150 111 152 114" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+      <path d="M166 112 Q170 111 172 114" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+
+      {/* Delicate Eyebrows */}
+      <path d="M110 98 Q122 93 133 97" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinecap="round" opacity="0.6" />
+      <path d="M147 97 Q158 93 170 98" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinecap="round" opacity="0.6" />
+
+      {/* Soft blush & tranquil smile */}
+      <circle cx="112" cy="125" r="6" fill="var(--accent)" opacity="0.22" />
+      <circle cx="168" cy="125" r="6" fill="var(--accent)" opacity="0.22" />
+      <path d="M131 138 Q140 143 149 138" className="v-smile" />
+
+      {/* Outward sweep guide arcs */}
+      <path d="M132 93 Q114 86 96 98" className="v-guide" strokeDasharray="4 5" />
+      <path d="M148 93 Q166 86 184 98" className="v-guide" strokeDasharray="4 5" />
+
+      {/* Inner brow focus dots */}
+      <circle cx="132" cy="94" r="4" fill="var(--accent)" opacity="0.35" />
+      <circle cx="148" cy="94" r="4" fill="var(--accent)" opacity="0.35" />
+
+      {/* Sweeping fingertips */}
+      <g className="hm-sweep-l">
+        <circle cx="132" cy="94" r="7" className="hm-tip" />
+      </g>
+      <g className="hm-sweep-r">
+        <circle cx="148" cy="94" r="7" className="hm-tip" />
+      </g>
+    </svg>
+  )
+}
+
+function BaseSkullPress({ variant }) {
+  return (
+    <svg
+      className={`viz head-viz head-base var-${variant || 'hold'}`}
+      viewBox="0 0 280 230"
+      aria-hidden="true"
+    >
+      <circle cx="140" cy="115" r="88" className="v-aura" />
+
+      <g className="hm-head-nod">
+        {/* Shoulders & back of neck */}
+        <path d="M84 226 Q92 178 140 176 Q188 178 196 226 Z" className="v-shirt" />
+        <path d="M120 184 L122 140 L158 140 L160 184 Z" className="v-skin" />
+
+        {/* Ears (seen from behind) */}
+        <ellipse cx="90" cy="110" rx="8" ry="13" className="v-skin" />
+        <ellipse cx="190" cy="110" rx="8" ry="13" className="v-skin" />
+
+        {/* Back of head */}
+        <ellipse cx="140" cy="102" rx="48" ry="54" className="v-hair" />
+        <path d="M108 144 Q140 132 172 144 Q166 158 140 160 Q114 158 108 144 Z" className="v-skin" opacity="0.25" />
+
+        {/* Base-of-skull pressure rings */}
+        <circle cx="121" cy="144" r="13" className="hm-ring hm-ring-l" />
+        <circle cx="159" cy="144" r="13" className="hm-ring hm-ring-r" />
+
+        {/* Fingertips pressing gently upward */}
+        <g className="hm-base-press">
+          <circle cx="121" cy="144" r="7.5" className="hm-tip" />
+          <circle cx="159" cy="144" r="7.5" className="hm-tip" />
+          <path d="M121 168 L121 156" className="v-arrow" />
+          <path d="M159 168 L159 156" className="v-arrow" />
+        </g>
+      </g>
+    </svg>
+  )
+}
+
 /* ---------- Neck, Shoulders & Back — NEW ---------- */
 function SmoothFigure({ variant, mode }) {
   return (
@@ -237,24 +476,125 @@ function SmoothFigure({ variant, mode }) {
     </svg>
   )
 }
-
-/* ---------- Hands & Wrists — NEW ---------- */
+/* ---------- Hands & Wrists — UPGRADED ---------- */
 function HandWrist({ variant }) {
   const down = variant === 'down'
   return (
-    <svg className="viz" viewBox="0 0 240 200" aria-hidden="true">
-      <circle cx="120" cy="108" r="72" className="v-aura" />
-      <rect x="28" y="96" width="96" height="32" rx="16" className="v-shirt" />
-      <g className={`hw-hand ${down ? 'is-down' : 'is-up'}`} transform="translate(118 112)">
-        <path d="M0 -13 L34 -14 Q46 -12 46 0 Q46 13 34 15 L0 13 Z" className="v-skin" />
-        <path d="M40 -11 L68 -12" className="v-finger" />
-        <path d="M44 -3 L74 -4" className="v-finger" />
-        <path d="M44 5 L72 5" className="v-finger" />
-        <path d="M40 12 L64 13" className="v-finger" />
-        <path d="M16 -12 L26 -29" className="v-finger" />
+    <svg className="viz" viewBox="0 0 240 200" aria-hidden="true" style={{ overflow: 'visible' }}>
+      <style>{`
+        @keyframes wristFlexDown {
+          0%, 15% { transform: rotate(0deg); }
+          50%, 75% { transform: rotate(48deg); }
+          100% { transform: rotate(0deg); }
+        }
+        @keyframes wristFlexUp {
+          0%, 15% { transform: rotate(0deg); }
+          50%, 75% { transform: rotate(-42deg); }
+          100% { transform: rotate(0deg); }
+        }
+        @keyframes wristStretchGlow {
+          0%, 15%, 100% { opacity: 0.1; }
+          50%, 75% { opacity: 0.8; }
+        }
+        .wb-hand-down {
+          transform-origin: 128px 98px;
+          animation: wristFlexDown 4.2s ease-in-out infinite;
+        }
+        .wb-hand-up {
+          transform-origin: 128px 98px;
+          animation: wristFlexUp 4.2s ease-in-out infinite;
+        }
+        .wb-glow {
+          animation: wristStretchGlow 4.2s ease-in-out infinite;
+        }
+      `}</style>
+
+      <circle cx="120" cy="102" r="76" className="v-aura" />
+
+      {/* Dashed motion guide arrow */}
+      <g fill="none" stroke="var(--accent)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        {down ? (
+          <>
+            <path d="M196 98 A68 68 0 0 1 166 156" strokeDasharray="5 6" />
+            <path d="M165 147 L164 158 L175 156" />
+          </>
+        ) : (
+          <>
+            <path d="M196 98 A68 68 0 0 0 166 42" strokeDasharray="5 6" />
+            <path d="M165 51 L164 40 L175 42" />
+          </>
+        )}
       </g>
-      <path d="M174 56 Q198 112 174 166" className="v-guide" strokeDasharray="5 6" />
-      <path d={down ? 'M168 158 L174 168 L182 160' : 'M168 64 L174 54 L182 62'} className="v-arrow" />
+
+      {/* Stretch highlight at wrist joint */}
+      <path
+        className="wb-glow"
+        d={down ? 'M112 78 Q130 76 142 88' : 'M112 116 Q130 118 142 106'}
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+
+      {/* Connected horizontal forearm */}
+      <path
+        d="M22 82 L128 84 C138 84, 142 98, 136 106 C132 111, 126 112, 122 112 L22 116 Z"
+        fill="#f6e3d3"
+        stroke="var(--ink)"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+
+      {/* Soft sleeve cuff */}
+      <path
+        d="M16 78 L58 80 L58 118 L16 120 Z"
+        fill="var(--accent)"
+        opacity="0.24"
+        stroke="var(--ink)"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+
+      {/* Articulated hand pivoting directly from wrist center (128, 98) */}
+      <g className={down ? 'wb-hand-down' : 'wb-hand-up'}>
+        {/* Far finger for subtle depth */}
+        <path
+          d="M166 94 L204 96 C210 96, 210 104, 204 105 L166 104 Z"
+          fill="#edd4bf"
+          stroke="var(--ink)"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+
+        {/* Smooth connected palm + fingers silhouette */}
+        <path
+          d="M122 88 C132 84, 148 85, 164 88 L204 91 C212 92, 212 103, 204 104 L174 104 C180 106, 180 113, 172 114 L154 114 C140 115, 130 113, 122 110 C116 106, 116 92, 122 88 Z"
+          fill="#f6e3d3"
+          stroke="var(--ink)"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+
+        {/* Natural thumb */}
+        <path
+          d="M134 108 C142 114, 154 118, 164 118 C169 118, 170 111, 164 109 C156 106, 148 103, 142 101"
+          fill="#f6e3d3"
+          stroke="var(--ink)"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {/* Subtle finger & knuckle lines */}
+        <g fill="none" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" opacity="0.35">
+          <path d="M164 98 L202 99" />
+          <path d="M144 90 L144 97" />
+          <path d="M162 90 L162 96" />
+        </g>
+      </g>
+
+      {/* Seamless wrist joint fill so no seam cuts across the bend */}
+      <circle cx="128" cy="98" r="10.5" fill="#f6e3d3" />
     </svg>
   )
 }
@@ -262,129 +602,139 @@ function HandWrist({ variant }) {
 function HandFingers({ variant }) {
   const spread = variant === 'spread' || variant === 'open'
   return (
-    <svg className="viz" viewBox="0 0 240 200" aria-hidden="true">
-      <circle cx="120" cy="108" r="72" className="v-aura" />
-      <g className={`hf-group ${spread ? 'is-spread' : 'is-curl'}`} transform="translate(120 126)">
-        <rect x="-22" y="10" width="44" height="38" rx="14" className="v-shirt" />
-        <path d="M-28 2 Q-28 -24 0 -24 Q28 -24 28 2 L24 20 L-24 20 Z" className="v-skin" />
-        <g className="hf-f1"><path d="M-26 2 L-54 -20" className="v-finger" /></g>
-        <g className="hf-f2"><path d="M-16 -18 L-28 -62" className="v-finger" /></g>
-        <g className="hf-f3"><path d="M-2 -22 L-2 -72" className="v-finger" /></g>
-        <g className="hf-f4"><path d="M12 -18 L24 -64" className="v-finger" /></g>
-        <g className="hf-f5"><path d="M24 -6 L46 -40" className="v-finger" /></g>
-      </g>
-    </svg>
-  )
-}
-/* ---------- Headache Relief — Amber Calm ---------- */
-function HeadacheRelief({ variant }) {
-  return (
-    <svg
-      className="viz headache-viz"
-      viewBox="0 0 320 260"
-      data-variant={variant}
-      aria-hidden="true"
-    >
-      <defs>
-        <radialGradient id="headacheAura">
-          <stop offset="0%" stopColor="#FFC15E" stopOpacity="0.30" />
-          <stop offset="60%" stopColor="#FF9A3C" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#FF9A3C" stopOpacity="0" />
-        </radialGradient>
+    <svg className="viz" viewBox="0 0 220 200" aria-hidden="true" style={{ overflow: 'visible' }}>
+      <style>{`
+        @keyframes spreadThumb {
+          0%, 100% { transform: rotate(-6deg); }
+          45%, 70% { transform: rotate(-28deg); }
+        }
+        @keyframes spreadIndex {
+          0%, 100% { transform: rotate(-3deg); }
+          45%, 70% { transform: rotate(-16deg); }
+        }
+        @keyframes spreadMiddle {
+          0%, 100% { transform: scaleY(0.98); }
+          45%, 70% { transform: scaleY(1.03); }
+        }
+        @keyframes spreadRing {
+          0%, 100% { transform: rotate(3deg); }
+          45%, 70% { transform: rotate(16deg); }
+        }
+        @keyframes spreadPinky {
+          0%, 100% { transform: rotate(6deg); }
+          45%, 70% { transform: rotate(26deg); }
+        }
+        @keyframes curlFinger {
+          0%, 15%, 100% { transform: scaleY(1); }
+          50%, 75% { transform: scaleY(0.62); }
+        }
+        @keyframes spreadCue {
+          0%, 100% { opacity: 0.15; transform: scale(0.94); }
+          45%, 70% { opacity: 0.85; transform: scale(1.04); }
+        }
+        .fs-thumb { transform-origin: 78px 128px; animation: spreadThumb 4s ease-in-out infinite; }
+        .fs-index { transform-origin: 89px 94px; animation: spreadIndex 4s ease-in-out infinite; }
+        .fs-middle { transform-origin: 110px 88px; animation: spreadMiddle 4s ease-in-out infinite; }
+        .fs-ring { transform-origin: 131px 92px; animation: spreadRing 4s ease-in-out infinite; }
+        .fs-pinky { transform-origin: 145px 104px; animation: spreadPinky 4s ease-in-out infinite; }
+        .fs-curl { transform-origin: 110px 104px; animation: curlFinger 3.8s ease-in-out infinite; }
+        .fs-cue { transform-origin: 110px 100px; animation: spreadCue 4s ease-in-out infinite; }
+      `}</style>
 
-        <linearGradient id="headacheSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#F2C6A0" />
-          <stop offset="100%" stopColor="#D9A17B" />
-        </linearGradient>
-      </defs>
+      <circle cx="110" cy="100" r="78" className="v-aura" />
 
-      <circle className="headache-aura" cx="160" cy="125" r="115" fill="url(#headacheAura)" />
-
-      <circle className="headache-orbit" cx="160" cy="125" r="90" />
-
-      <g className="headache-person">
-        <path
-          d="M92 252 Q96 190 122 180 L198 180 Q224 190 228 252 Z"
-          fill="#292C35"
-          stroke="#444956"
-          strokeWidth="2"
-        />
-
-        <path
-          d="M135 174 L135 194 Q160 214 185 194 L185 174"
-          fill="url(#headacheSkin)"
-        />
-
-        <ellipse
-          cx="160"
-          cy="112"
-          rx="49"
-          ry="60"
-          fill="url(#headacheSkin)"
-        />
-
-        <path
-          d="M111 111 Q100 45 160 43 Q220 45 209 111
-             Q199 73 160 77 Q124 75 111 111 Z"
-          fill="#252630"
-        />
-
-        <path
-          d="M127 115 Q138 110 147 115"
-          fill="none"
-          stroke="#7B4C3A"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-
-        <path
-          d="M173 115 Q182 110 193 115"
-          fill="none"
-          stroke="#7B4C3A"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-
-        <path
-          d="M151 140 Q160 144 169 140"
-          fill="none"
-          stroke="#9A634E"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-
-        <g className="headache-shoulders">
-          <path
-            d="M112 191 Q80 192 77 226"
-            fill="none"
-            stroke="#D9A17B"
-            strokeWidth="20"
-            strokeLinecap="round"
-          />
-
-          <path
-            d="M208 191 Q240 192 243 226"
-            fill="none"
-            stroke="#D9A17B"
-            strokeWidth="20"
-            strokeLinecap="round"
-          />
+      {/* Outward spread guide arcs (only on spread/open step) */}
+      {spread && (
+        <g className="fs-cue" fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round">
+          <path d="M40 94 A74 74 0 0 1 56 56" strokeDasharray="4 5" />
+          <path d="M51 54 L58 55 L56 62" />
+          <path d="M180 94 A74 74 0 0 0 164 56" strokeDasharray="4 5" />
+          <path d="M169 54 L162 55 L164 62" />
         </g>
+      )}
+
+      {/* Connected wrist & forearm */}
+      <path
+        d="M84 140 L81 182 Q110 190 139 182 L136 140 Z"
+        fill="#f6e3d3"
+        stroke="var(--ink)"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      {/* Soft sleeve cuff */}
+      <path
+        d="M78 164 Q110 172 142 164 L141 184 Q110 192 79 184 Z"
+        fill="var(--accent)"
+        opacity="0.22"
+        stroke="var(--ink)"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+
+      {/* Fingers anchored seamlessly inside palm */}
+      <g
+        className={spread ? undefined : 'fs-curl'}
+        fill="#f6e3d3"
+        stroke="var(--ink)"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path
+          className={spread ? 'fs-thumb' : undefined}
+          d="M82 134 C66 126, 48 112, 42 100 C39 94, 44 87, 51 90 C61 95, 74 108, 86 120 Z"
+        />
+        <path
+          className={spread ? 'fs-index' : undefined}
+          d="M81 100 L79 44 C79 37, 89 35, 92 43 L98 98 Z"
+        />
+        <path
+          className={spread ? 'fs-middle' : undefined}
+          d="M101 94 L103 33 C103 25, 117 25, 117 33 L119 94 Z"
+        />
+        <path
+          className={spread ? 'fs-ring' : undefined}
+          d="M122 98 L128 43 C130 35, 141 37, 140 45 L137 100 Z"
+        />
+        <path
+          className={spread ? 'fs-pinky' : undefined}
+          d="M137 108 L149 62 C151 55, 161 58, 159 66 L149 114 Z"
+        />
       </g>
 
-      <g className="headache-breath">
-        <circle cx="160" cy="28" r="8" fill="#FFBD59" />
-        <circle cx="160" cy="28" r="15" fill="#FFBD59" opacity="0.15" />
+      {/* Main palm drawn on top so joints blend smoothly */}
+      <path
+        d="M84 146 C77 136, 75 118, 78 101 C80 91, 93 88, 108 88 C126 88, 142 93, 146 105 C150 119, 146 136, 136 146 Q110 153 84 146 Z"
+        fill="#f6e3d3"
+        stroke="var(--ink)"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+
+      {/* Seam-hiding wrist joint overlap */}
+      <path d="M86 144 Q110 150 134 144" fill="none" stroke="#f6e3d3" strokeWidth="5" />
+
+      {/* Subtle palm creases */}
+      <g fill="none" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" opacity="0.32">
+        <path d="M90 118 Q112 110 136 116" />
+        <path d="M94 134 Q106 124 114 112" />
       </g>
     </svg>
   )
 }
+
 
 /* ---------- Picker ---------- */
 export default function Visual({ type, variant }) {
   switch (type) {
     case 'lily':
       return <Lily />
+    case 'head-temples':
+      return <TempleMassage variant={variant} />
+    case 'head-brow':
+      return <BrowSweep variant={variant} />
+    case 'head-base':
+      return <BaseSkullPress variant={variant} />
     case 'eye-far':
       return <Far variant={variant} />
     case 'eye-circles':
@@ -406,13 +756,8 @@ export default function Visual({ type, variant }) {
     case 'hand-wrist':
       return <HandWrist variant={variant} />
     case 'hand-fingers':
-  return <HandFingers variant={variant} />
-
-case 'headache-relief':
-  return <HeadacheRelief variant={variant} />
-
-default:
-  return null
-    
+      return <HandFingers variant={variant} />
+    default:
+      return null
   }
 }

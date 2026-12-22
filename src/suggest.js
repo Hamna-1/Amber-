@@ -1,8 +1,13 @@
 import { EXERCISES } from './exercises.js'
 
 // Picks one reset for the current situation and explains why.
-// recentHeadache is a slot for the migraine layer (built next).
-export function getSuggestion({ level, activeSeconds, hour, recentHeadache = false }) {
+export function getSuggestion({
+  level,
+  activeSeconds,
+  hour,
+  recentHeadache = false,
+  recentDrained = false,
+}) {
   const minutes = Math.floor(activeSeconds / 60)
   const late = hour >= 22 || hour < 5
 
@@ -10,9 +15,12 @@ export function getSuggestion({ level, activeSeconds, hour, recentHeadache = fal
   let reason
   let urgent = true
 
-  if (recentHeadache) {
-    id = 'palming'
-    reason = 'You logged a headache recently. Rest your eyes in warm darkness.'
+  if (recentDrained) {
+    id = 'lily'
+    reason = 'You logged feeling drained. Slow breathing helps settle and reset your energy.'
+  } else if (recentHeadache) {
+    id = 'temple-massage'
+    reason = 'You logged a headache recently. Try a gentle temple massage to ease tension.'
   } else if (level === 'red') {
     id = 'lily'
     reason = 'Strain is high. Slow breathing settles your body before you carry on.'

@@ -869,3 +869,411 @@ footer {
     animation: none;
   }
 }
+/* ---------- Brand logo SVG ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 82px;
+  height: 82px;
+}
+
+.brand-logo-svg {
+  width: 82px;
+  height: 82px;
+  display: block;
+  overflow: visible;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+/* ---------- Brand logo SVG (larger, top-left) ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 108px;
+  height: 108px;
+  margin-left: -10px;
+}
+
+.brand-logo-svg {
+  width: 108px;
+  height: 108px;
+  display: block;
+  overflow: visible;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Tighter top header & Settings dropdown ---------- */
+.app {
+  padding-top: 10px !important;
+}
+
+.site-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 0 !important;
+  padding-bottom: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+.home-shell {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.header-controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.status-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.14));
+  background: color-mix(in srgb, var(--panel) 82%, transparent);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.settings-trigger:hover,
+.settings-trigger.open {
+  border-color: var(--accent);
+  background: var(--panel);
+  transform: translateY(-1px);
+}
+
+.settings-trigger svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.settings-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(76vh, 620px);
+  overflow-y: auto;
+  z-index: 1000;
+  padding: 16px 18px;
+  border-radius: 22px;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(16px);
+  animation: dropdownIn 0.18s ease;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sd-section + .sd-section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+}
+
+.sd-preview-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Balanced Home grid ---------- */
+.home-grid-balanced {
+  align-items: start;
+  gap: 32px;
+}
+
+.hero-panel-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 8px;
+  gap: 10px;
+}
+
+.action-panel-clean {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Compact 2-column tool cards ---------- */
+.tool-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.tool-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--panel);
+}
+
+.tool-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.tool-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.tool-card-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tool-card-arrow {
+  opacity: 0.55;
+  font-size: 1rem;
+  transition: transform 0.18s ease;
+}
+
+.tool-card:hover .tool-card-arrow {
+  transform: translateX(3px);
+  opacity: 1;
+}
+
+.tool-card-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.tool-card-sub {
+  font-size: 0.8rem;
+  opacity: 0.72;
+}
+
+/* ---------- Stronger glowing orb & crisp star sparkles ---------- */
+.orb-special {
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.orb-special .disc {
+  box-shadow:
+    0 0 32px color-mix(in srgb, var(--accent) 32%, transparent),
+    0 0 64px rgba(244, 174, 72, 0.28),
+    inset 0 0 24px rgba(255, 240, 200, 0.45);
+}
+
+.orb-aura {
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 148, 0.58) 0%,
+    color-mix(in srgb, var(--accent) 36%, rgba(242, 170, 68, 0.42)) 38%,
+    rgba(242, 170, 68, 0.14) 58%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  animation: orbPulse 4.2s ease-in-out infinite;
+}
+
+.orb-sparkles {
+  position: absolute;
+  inset: -24px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.spark {
+  position: absolute;
+  fill: var(--accent);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 65%, #f5b952));
+  animation: starTwinkle 3.4s ease-in-out infinite;
+}
+
+.spark.s1 {
+  top: 10%;
+  left: 10%;
+  width: 18px;
+  height: 18px;
+  animation-delay: 0s;
+}
+
+.spark.s2 {
+  top: 16%;
+  right: 4%;
+  width: 14px;
+  height: 14px;
+  fill: #e89b3c;
+  animation-delay: 0.9s;
+}
+
+.spark.s3 {
+  bottom: 20%;
+  left: 2%;
+  width: 12px;
+  height: 12px;
+  fill: #e89b3c;
+  animation-delay: 1.7s;
+}
+
+.spark.s4 {
+  bottom: 8%;
+  right: 12%;
+  width: 16px;
+  height: 16px;
+  animation-delay: 2.3s;
+}
+
+.spark.s5 {
+  top: 0%;
+  right: 28%;
+  width: 11px;
+  height: 11px;
+  fill: #f0b254;
+  animation-delay: 1.2s;
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18) rotate(12deg);
+  }
+}
+
+.app[data-pause-motion="true"] .orb-aura,
+.app[data-pause-motion="true"] .spark {
+  animation: none;
+}
+
+@media (max-width: 820px) {
+  .brand-logo,
+  .brand-logo-svg {
+    width: 86px;
+    height: 86px;
+  }
+
+  .tool-row {
+    grid-template-columns: 1fr;
+  }
+}
+.app[data-pause-motion="true"] .fs-thumb,
+.app[data-pause-motion="true"] .fs-index,
+.app[data-pause-motion="true"] .fs-middle,
+.app[data-pause-motion="true"] .fs-ring,
+.app[data-pause-motion="true"] .fs-pinky,
+.app[data-pause-motion="true"] .fs-curl,
+.app[data-pause-motion="true"] .fs-cue,
+.app[data-pause-motion="true"] .wb-hand-down,
+.app[data-pause-motion="true"] .wb-hand-up,
+.app[data-pause-motion="true"] .wb-glow {
+  animation: none;
+}

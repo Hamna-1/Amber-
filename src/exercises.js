@@ -2,6 +2,7 @@ const BOX = ['Breathe in', 'Hold', 'Breathe out', 'Hold']
 
 export const CATEGORIES = [
   { id: 'breathing', name: 'Breathing' },
+  { id: 'head', name: 'Head' },
   { id: 'eyes', name: 'Eyes' },
   { id: 'neck', name: 'Neck and shoulders' },
   { id: 'back', name: 'Back' },
@@ -19,6 +20,86 @@ export const EXERCISES = [
       text: BOX[i % 4],
       seconds: 4,
     })),
+  },
+
+  {
+    id: 'temple-massage',
+    category: 'head',
+    name: 'Temple massage',
+    blurb: 'Slow circular fingertip pressure on both temples to ease tension headaches.',
+    visual: 'head-temples',
+    steps: [
+      {
+        text: 'Rest your index and middle fingertips on both temples. Unclench your jaw.',
+        seconds: 8,
+        variant: 'hold',
+      },
+      {
+        text: 'Make slow, light circles backward (away from your eyes). Keep the pressure gentle.',
+        seconds: 20,
+        variant: 'back',
+      },
+      {
+        text: 'Reverse direction and circle slowly forward. Breathe steadily through your nose.',
+        seconds: 20,
+        variant: 'forward',
+      },
+      {
+        text: 'Hold lightly for a few seconds, then lift your fingers away slowly.',
+        seconds: 7,
+        variant: 'hold',
+      },
+    ],
+  },
+
+  {
+    id: 'brow-sweep',
+    category: 'head',
+    name: 'Brow & forehead sweep',
+    blurb: 'Release forehead tension and brow tightness from squinting at a screen.',
+    visual: 'head-brow',
+    steps: [
+      {
+        text: 'Place your fingertips just above the inner corners of your eyebrows and press gently.',
+        seconds: 10,
+        variant: 'press',
+      },
+      {
+        text: 'Slowly sweep your fingertips outward along your brow line toward your temples.',
+        seconds: 20,
+        variant: 'sweep',
+      },
+      {
+        text: 'Lift and repeat from the center of your forehead out to your hairline.',
+        seconds: 20,
+        variant: 'sweep',
+      },
+    ],
+  },
+
+  {
+    id: 'base-skull-press',
+    category: 'head',
+    name: 'Base-of-skull press',
+    blurb: 'Soft fingertip release at the base of the skull to calm screen-neck headaches.',
+    visual: 'head-base',
+    steps: [
+      {
+        text: 'Cup the back of your head with your fingertips resting in the soft hollows right under the skull.',
+        seconds: 10,
+        variant: 'hold',
+      },
+      {
+        text: 'Press gently upward and inward while letting your head rest slightly back into your hands.',
+        seconds: 20,
+        variant: 'press',
+      },
+      {
+        text: 'Make tiny, slow nods (yes) while keeping that gentle pressure. Stop if anything hurts.',
+        seconds: 15,
+        variant: 'nod',
+      },
+    ],
   },
 
   {
@@ -174,32 +255,6 @@ export const EXERCISES = [
       { text: 'Make a gentle fist.', seconds: 7, variant: 'fist' },
       { text: 'Spread them wide again.', seconds: 7, variant: 'spread' },
       { text: 'Gentle fist, then relax.', seconds: 7, variant: 'fist' },
-    ],
-  },
-
-  // NEW EXERCISE: HEADACHE RELIEF
-  {
-    id: 'headache-relief',
-    category: 'breathing',
-    name: 'Headache Relief',
-    blurb: 'A gentle guided reset for tired eyes, tense shoulders and a busy mind.',
-    visual: 'headache-relief',
-    steps: [
-      {
-        text: 'Sit comfortably. Relax your jaw and breathe in slowly through your nose.',
-        seconds: 30,
-        variant: 'breathe',
-      },
-      {
-        text: 'Let your shoulders rise gently, then release them down. Keep the movement easy and pain-free.',
-        seconds: 30,
-        variant: 'shoulders',
-      },
-      {
-        text: 'Close your eyes gently or look away from the screen. Rest quietly and breathe naturally.',
-        seconds: 30,
-        variant: 'rest',
-      },
     ],
   },
 ]
