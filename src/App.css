@@ -732,3 +732,136 @@ footer {
   outline: 2px solid #d99a38;
   outline-offset: 3px;
 }
+
+/* ---------- Amber Headache Relief — Premium Motion ---------- */
+
+.headache-viz {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 8px auto;
+  overflow: visible;
+}
+
+.headache-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: headache-aura-breathe 6s ease-in-out infinite;
+}
+
+.headache-orbit {
+  fill: none;
+  stroke: #F5B34D;
+  stroke-width: 1;
+  stroke-opacity: 0.22;
+  stroke-dasharray: 3 8;
+  animation: headache-orbit-drift 28s linear infinite;
+}
+
+.headache-person {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: headache-breathe 6s ease-in-out infinite;
+}
+
+.headache-shoulders {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: headache-shoulder-release 6s ease-in-out infinite;
+}
+
+.headache-breath {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: headache-breath-glow 6s ease-in-out infinite;
+}
+
+.headache-breath circle:first-child {
+  filter: drop-shadow(0 0 8px rgba(255, 189, 89, 0.6));
+}
+
+/* Calm inhale and exhale */
+@keyframes headache-breathe {
+  0%, 100% {
+    transform: translateY(2px) scale(0.99);
+  }
+  45% {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+
+/* Soft warm glow expanding with the breath */
+@keyframes headache-aura-breathe {
+  0%, 100% {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+  45% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* Subtle shoulder tension release */
+@keyframes headache-shoulder-release {
+  0%, 15%, 100% {
+    transform: translateY(-1px);
+  }
+  45%, 70% {
+    transform: translateY(3px);
+  }
+}
+
+/* Slow moving amber breathing indicator */
+@keyframes headache-breath-glow {
+  0%, 100% {
+    transform: scale(0.8);
+    opacity: 0.55;
+  }
+  45% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* Gentle ambient orbit */
+@keyframes headache-orbit-drift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Exercise phase variations */
+.headache-viz[data-variant='shoulders'] .headache-person {
+  animation: headache-breathe 6s ease-in-out infinite;
+}
+
+.headache-viz[data-variant='rest'] .headache-person {
+  animation: headache-rest 8s ease-in-out infinite;
+}
+
+.headache-viz[data-variant='rest'] .headache-breath {
+  animation-duration: 8s;
+}
+
+@keyframes headache-rest {
+  0%, 100% {
+    transform: translateY(2px) scale(0.995);
+  }
+  50% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Respect system motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .headache-viz *,
+  .headache-viz {
+    animation: none !important;
+    transition: none !important;
+  }
+}

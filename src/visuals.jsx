@@ -276,6 +276,109 @@ function HandFingers({ variant }) {
     </svg>
   )
 }
+/* ---------- Headache Relief — Amber Calm ---------- */
+function HeadacheRelief({ variant }) {
+  return (
+    <svg
+      className="viz headache-viz"
+      viewBox="0 0 320 260"
+      data-variant={variant}
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="headacheAura">
+          <stop offset="0%" stopColor="#FFC15E" stopOpacity="0.30" />
+          <stop offset="60%" stopColor="#FF9A3C" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#FF9A3C" stopOpacity="0" />
+        </radialGradient>
+
+        <linearGradient id="headacheSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#F2C6A0" />
+          <stop offset="100%" stopColor="#D9A17B" />
+        </linearGradient>
+      </defs>
+
+      <circle className="headache-aura" cx="160" cy="125" r="115" fill="url(#headacheAura)" />
+
+      <circle className="headache-orbit" cx="160" cy="125" r="90" />
+
+      <g className="headache-person">
+        <path
+          d="M92 252 Q96 190 122 180 L198 180 Q224 190 228 252 Z"
+          fill="#292C35"
+          stroke="#444956"
+          strokeWidth="2"
+        />
+
+        <path
+          d="M135 174 L135 194 Q160 214 185 194 L185 174"
+          fill="url(#headacheSkin)"
+        />
+
+        <ellipse
+          cx="160"
+          cy="112"
+          rx="49"
+          ry="60"
+          fill="url(#headacheSkin)"
+        />
+
+        <path
+          d="M111 111 Q100 45 160 43 Q220 45 209 111
+             Q199 73 160 77 Q124 75 111 111 Z"
+          fill="#252630"
+        />
+
+        <path
+          d="M127 115 Q138 110 147 115"
+          fill="none"
+          stroke="#7B4C3A"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+
+        <path
+          d="M173 115 Q182 110 193 115"
+          fill="none"
+          stroke="#7B4C3A"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+
+        <path
+          d="M151 140 Q160 144 169 140"
+          fill="none"
+          stroke="#9A634E"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+
+        <g className="headache-shoulders">
+          <path
+            d="M112 191 Q80 192 77 226"
+            fill="none"
+            stroke="#D9A17B"
+            strokeWidth="20"
+            strokeLinecap="round"
+          />
+
+          <path
+            d="M208 191 Q240 192 243 226"
+            fill="none"
+            stroke="#D9A17B"
+            strokeWidth="20"
+            strokeLinecap="round"
+          />
+        </g>
+      </g>
+
+      <g className="headache-breath">
+        <circle cx="160" cy="28" r="8" fill="#FFBD59" />
+        <circle cx="160" cy="28" r="15" fill="#FFBD59" opacity="0.15" />
+      </g>
+    </svg>
+  )
+}
 
 /* ---------- Picker ---------- */
 export default function Visual({ type, variant }) {
@@ -303,8 +406,13 @@ export default function Visual({ type, variant }) {
     case 'hand-wrist':
       return <HandWrist variant={variant} />
     case 'hand-fingers':
-      return <HandFingers variant={variant} />
-    default:
-      return null
+  return <HandFingers variant={variant} />
+
+case 'headache-relief':
+  return <HeadacheRelief variant={variant} />
+
+default:
+  return null
+    
   }
 }

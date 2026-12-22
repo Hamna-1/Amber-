@@ -153,6 +153,30 @@ export const EXERCISES = [
       { text: 'Make a gentle fist.', seconds: 7, variant: 'fist' },
       { text: 'Spread them wide again.', seconds: 7, variant: 'spread' },
       { text: 'Gentle fist, then relax.', seconds: 7, variant: 'fist' },
+        {
+    id: 'headache-relief',
+    category: 'breathing',
+    name: 'Headache Relief',
+    blurb: 'A gentle guided reset for tired eyes, tense shoulders and a busy mind.',
+    visual: 'headache-relief',
+    steps: [
+      {
+        text: 'Sit comfortably. Relax your jaw and breathe in slowly through your nose.',
+        seconds: 30,
+        variant: 'breathe',
+      },
+      {
+        text: 'Let your shoulders rise gently, then release them down. Keep the movement easy and pain-free.',
+        seconds: 30,
+        variant: 'shoulders',
+      },
+      {
+        text: 'Close your eyes gently or look away from the screen. Rest quietly and breathe naturally.',
+        seconds: 30,
+        variant: 'rest',
+      },
+    ],
+  },
     ],
   },
 ]

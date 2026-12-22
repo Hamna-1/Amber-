@@ -469,20 +469,37 @@ export default function App() {
                   <button type="button" className="data-btn" onClick={playSoftBell}>
                     Test bell
                   </button>
-                  {supported && notifStatus === 'granted' && (
-                    <button
-                      type="button"
-                      className="data-btn"
-                      onClick={() =>
-                        sendBreakNotification({
-                          title: `Amber · Try ${suggestion.exercise.name}`,
-                          body: suggestion.reason,
-                        })
-                      }
-                    >
-                      Test pop-up
-                    </button>
-                  )}
+                  {supported && (
+  <button
+    type="button"
+    className="data-btn"
+    onClick={async () => {
+      let permission = notifStatus
+
+      if (permission !== 'granted') {
+        permission = await requestNotificationPermission()
+        setNotifStatus(permission)
+      }
+
+      if (permission === 'granted') {
+        sendBreakNotification({
+          title: `Amber · Try ${suggestion.exercise.name}`,
+          body: suggestion.reason,
+        })
+      } else {
+        setDoneMsg(
+          permission === 'denied'
+            ? 'Notifications blocked. Allow them in browser settings.'
+            : 'Notification permission was not granted.'
+        )
+      }
+    }}
+  >
+    {notifStatus === 'granted' ? 'Test pop-up' : 'Enable & test pop-up'}
+  </button>
+)}
+                  
+                    
                 </div>
               </section>
 
