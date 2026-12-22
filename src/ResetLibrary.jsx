@@ -4,7 +4,7 @@ import CategoryIcon from './CategoryIcon.jsx'
 import BackButton from './BackButton.jsx'
 import SuggestionCard from './SuggestionCard.jsx'
 
-export default function ResetLibrary({ suggestion, onPick, onBack }) {
+export default function ResetLibrary({ suggestion, onPick, onBack ,onTypingClick }) {
   const [activeCat, setActiveCat] = useState('all')
   const sug = suggestion && suggestion.urgent ? suggestion : null
   const tabs = [{ id: 'all', name: 'All resets' }, ...CATEGORIES]
@@ -83,6 +83,34 @@ export default function ResetLibrary({ suggestion, onPick, onBack }) {
           )
         })}
       </div>
+      <section className="cat-group">
+  <div className="cat-group-head">
+    <h3 className="cat-group-title">Wellbeing</h3>
+    <span className="cat-group-count">1 exercise</span>
+  </div>
+
+  <div className="reset-grid">
+    <button
+      type="button"
+      className="rcard"
+      onClick={onTypingClick}
+    >
+      <div className="rcard-top">
+        <span className="rcard-icon">⌨️</span>
+      </div>
+
+      <span className="rcard-name">Typing Rhythm Check</span>
+      <span className="rcard-blurb">
+        Observe typing rhythm and get gentle break suggestions.
+      </span>
+
+      <span className="rcard-foot">
+        <span className="rcard-dur">Self check</span>
+        <span className="rcard-go">Start →</span>
+      </span>
+    </button>
+  </div>
+</section>
     </section>
   )
 }

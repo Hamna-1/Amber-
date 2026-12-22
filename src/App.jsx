@@ -7,6 +7,8 @@ import SensoryShield from './SensoryShield.jsx'
 import { EXERCISES } from './exercises.js'
 import { getSuggestion } from './suggest.js'
 import { loadLogs, saveLogs, createLog, hasRecentHeadache, makeDemoLogs } from './logs.js'
+import TypingSensing from './TypingSensing.jsx'
+import CameraCheck from './CameraCheck.jsx'
 import {
   playSoftBell,
   notificationsSupported,
@@ -281,20 +283,50 @@ export default function App() {
         style={{ opacity: shield.tint / 100 }}
       />
 
-      <header className="site-header">
-        <div className="brand">
-          <h1 className="logo">Amber</h1>
-          <p className="tagline">Warm, adaptive protection before fatigue hits.</p>
-        </div>
-      </header>
+     <header className="site-header">
+  <div className="brand">
+    <div className="brand-logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="amberGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#ffe7a0" />
+            <stop offset="100%" stopColor="#f4a83d" />
+          </linearGradient>
+        </defs>
 
-      {view === 'library' && (
-        <ResetLibrary
-          suggestion={suggestion}
-          onPick={pickExercise}
-          onBack={() => setView('home')}
+        <path
+          d="M7 32 Q32 7 57 32 Q32 57 7 32Z"
+          fill="none"
+          stroke="url(#amberGold)"
+          strokeWidth="4"
         />
-      )}
+
+        <circle cx="32" cy="32" r="11" fill="url(#amberGold)" />
+
+        <path
+          d="M39 47 Q53 43 57 30 Q43 34 39 47Z"
+          fill="#a8c979"
+        />
+      </svg>
+    </div>
+
+    <div className="brand-text">
+      <h1 className="logo">Amber</h1>
+      <p className="tagline">
+        Warm, adaptive protection before fatigue hits.
+      </p>
+    </div>
+  </div>
+</header>
+      {view === 'library' && (
+  <ResetLibrary
+    suggestion={suggestion}
+    onPick={pickExercise}
+    onBack={() => setView('home')}
+    onTypingClick={() => setView('typing')}
+  />
+)}
+
 
       {view === 'insights' && (
         <MigrainePanel
@@ -314,6 +346,13 @@ export default function App() {
           onStop={() => setView('library')}
         />
       )}
+{view === 'typing' && (
+  <TypingSensing onBack={() => setView('library')} />
+)}
+{view === 'camera' && (
+  <CameraCheck onBack={() => setView('home')} />
+)}
+     
 
       {view === 'home' && (
         <main className="home-shell">
@@ -372,6 +411,19 @@ export default function App() {
                   <path d="M9 6 L15 12 L9 18" />
                 </svg>
               </button>
+              <button
+  type="button"
+  className="browse-btn"
+  onClick={() => setView('camera')}
+>
+  <span className="browse-text">
+    <span className="browse-title">Camera Check</span>
+    <span className="browse-sub">
+      Open camera and check your screen posture
+    </span>
+  </span>
+  <span>📷</span>
+</button>
 
               <section className="quick-log-card">
                 <div className="ql-head">

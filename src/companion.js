@@ -31,23 +31,30 @@ function getAmberIcon() {
     return undefined
   }
 }
+export async function playSoftBell() {
+  let ctx
 
-// Soft singing-bowl chime using the built-in Web Audio API (no audio files needed)
-export function playSoftBell() {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext
     if (!AudioCtx) return
-    const ctx = new AudioCtx()
+
+    ctx = new AudioCtx()
+
+    if (ctx.state === 'suspended') {
+      await ctx.resume()
+    }
+
     const now = ctx.currentTime
 
     const notes = [
-      { freq: 528, gain: 0.14, decay: 2.6 },
-      { freq: 1056, gain: 0.045, decay: 1.6 },
+      { freq: 528, gain: 0.12, decay: 2.4 },
+      { freq: 1056, gain: 0.035, decay: 1.5 },
     ]
 
     for (const n of notes) {
       const osc = ctx.createOscillator()
       const vol = ctx.createGain()
+
       osc.type = 'sine'
       osc.frequency.setValueAtTime(n.freq, now)
 
@@ -57,6 +64,7 @@ export function playSoftBell() {
 
       osc.connect(vol)
       vol.connect(ctx.destination)
+
       osc.start(now)
       osc.stop(now + n.decay + 0.1)
     }
@@ -65,9 +73,13 @@ export function playSoftBell() {
       ctx.close().catch(() => {})
     }, 3000)
   } catch {
-    // Audio blocked or unavailable
+    if (ctx && ctx.state !== 'closed') {
+      ctx.close().catch(() => {})
+    }
   }
 }
+
+
 
 export function notificationsSupported() {
   return typeof window !== 'undefined' && 'Notification' in window

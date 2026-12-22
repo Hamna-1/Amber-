@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+
+import { useState, useEffect, useRef } from 'react'
 import Visual from './visuals.jsx'
 import BackButton from './BackButton.jsx'
 import { durationOf } from './exercises.js'
@@ -6,18 +7,36 @@ import { durationOf } from './exercises.js'
 export default function ResetPlayer({ exercise, onDone, onStop }) {
   const total = durationOf(exercise)
   const [elapsed, setElapsed] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const completedRef = useRef(false)
 
   useEffect(() => {
     if (elapsed >= total) {
-      onDone()
+      if (!completedRef.current) {
+        completedRef.current = true
+        onDone()
+      }
       return
     }
-    const id = setTimeout(() => setElapsed((e) => e + 1), 1000)
+
+    if (paused) return
+
+    const id = setTimeout(() => {
+      setElapsed((e) => e + 1)
+    }, 1000)
+
     return () => clearTimeout(id)
-  }, [elapsed, total, onDone])
+  }, [elapsed, total, paused, onDone])
+
+  const restart = () => {
+    completedRef.current = false
+    setElapsed(0)
+    setPaused(false)
+  }
 
   let acc = 0
   let step = exercise.steps[exercise.steps.length - 1]
+
   for (const s of exercise.steps) {
     acc += s.seconds
     if (elapsed < acc) {
@@ -41,14 +60,39 @@ export default function ResetPlayer({ exercise, onDone, onStop }) {
       </div>
 
       <p className={`step-text ${step.text.length < 20 ? 'big' : ''}`} aria-live="polite">
-        {step.text}
+        {paused ? 'Exercise paused. Take your time.' : step.text}
       </p>
 
       <div className="progress" aria-hidden="true">
         <span style={{ width: `${(elapsed / total) * 100}%` }} />
       </div>
-      <p className="time">{left} seconds left</p>
-      {bodyMove && <p className="note">Move gently and stop if anything hurts.</p>}
+
+      <p className="time">
+        {paused ? 'Paused' : `${left} seconds left`}
+      </p>
+
+      <div className="player-controls">
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+        >
+          {paused ? 'Resume' : 'Pause'}
+        </button>
+
+        <button type="button" onClick={restart}>
+          Restart
+        </button>
+
+        <button type="button" onClick={onDone}>
+          Finish
+        </button>
+      </div>
+
+      {bodyMove && (
+        <p className="note">
+          Move gently and stop if anything hurts.
+        </p>
+      )}
     </section>
   )
 }

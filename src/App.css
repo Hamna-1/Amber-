@@ -379,3 +379,356 @@ footer {
     transition: none;
   }
 }
+.amber-logo {
+  width: 100px;
+  height: auto;
+  display: block;
+  margin: 0 auto 10px;
+  object-fit: contain;
+}
+
+/* Typing Rhythm Check - Amber Exercise Card Style */
+
+.typing-sensing {
+  margin: 24px 0;
+  padding: 26px;
+  border-radius: 24px;
+  background: #f5f1e6;
+  border: 1px solid rgba(100, 85, 65, 0.08);
+  color: #282820;
+  box-shadow: 0 4px 14px rgba(50, 40, 20, 0.04);
+}
+
+.typing-sensing h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: #282820;
+}
+
+.typing-sensing > p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #777568;
+  margin-bottom: 18px;
+}
+
+.typing-sensing textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid #e0d9c9;
+  background: #fffdf7;
+  color: #282820;
+  font: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.typing-sensing textarea:focus {
+  border-color: #aaa18b;
+}
+
+.typing-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.typing-stats span {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #e9e4d6;
+  color: #555345;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.typing-sensing .typing-message {
+  padding: 14px;
+  border-radius: 14px;
+  background: #eeeadf;
+  color: #5c584b;
+  font-size: 14px;
+}
+
+.typing-sensing small {
+  display: block;
+  margin-top: 16px;
+  line-height: 1.6;
+  color: #858170;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .typing-sensing {
+    padding: 20px;
+  }
+
+  .typing-sensing h2 {
+    font-size: 20px;
+  }
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 10px rgba(244, 168, 61, 0.35));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand-text .logo {
+  margin: 0;
+}
+
+.brand-text .tagline {
+  margin: 0;
+}
+
+.camera-check {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 24px;
+}
+
+.camera-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.camera-header button,
+.camera-actions button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--accent, #7045a0);
+  color: white;
+}
+
+.camera-card {
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--panel, #fff4e8);
+}
+
+.camera-description {
+  margin-bottom: 20px;
+}
+
+.camera-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #292033;
+}
+
+.camera-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.camera-placeholder span {
+  font-size: 48px;
+}
+
+.camera-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.camera-back {
+  background: #8d785e !important;
+}
+
+.camera-error {
+  color: #b3261e;
+  margin-top: 12px;
+}
+
+.camera-tip {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(220, 190, 240, 0.3);
+}
+
+.camera-note {
+  margin-top: 16px;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.camera-detection {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(230, 190, 150, 0.2);
+}
+
+.camera-detection h3 {
+  margin-bottom: 14px;
+}
+
+.camera-detection p {
+  margin: 10px 0;
+  font-weight: 500;
+}
+
+.camera-preview video {
+  transform: scaleX(-1);
+}
+
+.camera-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.camera-preview {
+  position: relative;
+  overflow: hidden;
+}
+
+.camera-preview video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.face-box {
+  position: absolute;
+  border: 3px solid;
+  border-radius: 12px;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.face-box.green {
+  border-color: #32d583;
+  box-shadow: 0 0 14px rgba(50, 213, 131, 0.5);
+}
+
+.face-box.yellow {
+  border-color: #f5c542;
+  box-shadow: 0 0 14px rgba(245, 197, 66, 0.5);
+}
+
+.face-box.red {
+  border-color: #f04438;
+}
+
+.camera-status {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+}
+
+.camera-status p {
+  margin: 10px 0 0;
+}
+
+.camera-status.green {
+  background: rgba(50, 213, 131, 0.12);
+  border-color: #32d583;
+  color: #16794b;
+}
+
+.camera-status.yellow {
+  background: rgba(245, 197, 66, 0.15);
+  border-color: #f5c542;
+  color: #8a6500;
+}
+
+.camera-status.red {
+  background: rgba(240, 68, 56, 0.12);
+  border-color: #f04438;
+  color: #b42318;
+}
+
+.camera-status.gray {
+  background: rgba(128, 128, 128, 0.12);
+  border-color: #aaa;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 10px;
+}
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+
+.player-controls button {
+  padding: 11px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--line, #e5d5b9);
+  background: var(--panel, #fff8eb);
+  color: var(--text, #493923);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.player-controls button:hover {
+  transform: translateY(-2px);
+  background: var(--panel-hover, #f8e9cc);
+}
+
+.player-controls button:focus-visible {
+  outline: 2px solid #d99a38;
+  outline-offset: 3px;
+}
