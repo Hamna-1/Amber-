@@ -386,7 +386,33 @@ export default function App() {
             </section>
 
             <section className="action-panel">
+              <div className="headache-feature-card">
+  <div className="headache-feature-content">
+    <span className="headache-feature-label">GENTLE RESET</span>
+    <h2>Headache Relief</h2>
+    <p>A calming reset for tired eyes, tense shoulders, and screen fatigue.</p>
+
+    <button
+      type="button"
+      className="headache-feature-btn"
+      onClick={() => {
+        const headacheExercise = EXERCISES.find(
+          e => e.id === 'headache-relief'
+        )
+        if (headacheExercise) pickExercise(headacheExercise)
+      }}
+    >
+      Start Headache Relief →
+    </button>
+  </div>
+
+  <div className="headache-feature-orb">
+    <span className="headache-feature-glow" />
+    <span className="headache-feature-core" />
+  </div>
+</div>
               <SuggestionCard
+              
                 key={suggestion.exercise.id}
                 suggestion={suggestion}
                 onStart={pickExercise}

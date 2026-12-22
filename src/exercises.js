@@ -15,8 +15,12 @@ export const EXERCISES = [
     name: 'Lily breathing',
     blurb: 'Slow box breathing, guided by a blooming flower.',
     visual: 'lily',
-    steps: Array.from({ length: 15 }, (_, i) => ({ text: BOX[i % 4], seconds: 4 })),
+    steps: Array.from({ length: 15 }, (_, i) => ({
+      text: BOX[i % 4],
+      seconds: 4,
+    })),
   },
+
   {
     id: 'far-focus',
     category: 'eyes',
@@ -36,6 +40,7 @@ export const EXERCISES = [
       },
     ],
   },
+
   {
     id: 'eye-circles',
     category: 'eyes',
@@ -47,6 +52,7 @@ export const EXERCISES = [
       { text: 'Now roll them counterclockwise.', seconds: 15, variant: 'ccw' },
     ],
   },
+
   {
     id: 'blink',
     category: 'eyes',
@@ -54,9 +60,13 @@ export const EXERCISES = [
     blurb: 'Rewet tired, dry eyes.',
     visual: 'eye-blink',
     steps: [
-      { text: 'Close your eyes gently, hold for a moment, then open. Repeat slowly.', seconds: 20 },
+      {
+        text: 'Close your eyes gently, hold for a moment, then open. Repeat slowly.',
+        seconds: 20,
+      },
     ],
   },
+
   {
     id: 'palming',
     category: 'eyes',
@@ -64,7 +74,11 @@ export const EXERCISES = [
     blurb: 'Warm darkness to rest your eyes and ease glare.',
     visual: 'eye-palming',
     steps: [
-      { text: 'Rub your palms together briskly until they feel warm.', seconds: 6, variant: 'rub' },
+      {
+        text: 'Rub your palms together briskly until they feel warm.',
+        seconds: 6,
+        variant: 'rub',
+      },
       {
         text: 'Cup your warm palms over your closed eyes without pressing. Breathe slowly and enjoy the darkness.',
         seconds: 24,
@@ -72,6 +86,7 @@ export const EXERCISES = [
       },
     ],
   },
+
   {
     id: 'shoulder-rolls',
     category: 'neck',
@@ -83,6 +98,7 @@ export const EXERCISES = [
       { text: 'Now roll them forward.', seconds: 15, variant: 'forward' },
     ],
   },
+
   {
     id: 'neck-tilts',
     category: 'neck',
@@ -95,6 +111,7 @@ export const EXERCISES = [
       { text: 'Return to centre slowly and unclench your jaw.', seconds: 5, variant: 'none' },
     ],
   },
+
   {
     id: 'chest-opener',
     category: 'neck',
@@ -108,6 +125,7 @@ export const EXERCISES = [
       },
     ],
   },
+
   {
     id: 'side-bend',
     category: 'back',
@@ -119,6 +137,7 @@ export const EXERCISES = [
       { text: 'Now raise your right arm and lean gently to the left.', seconds: 15, variant: 'left' },
     ],
   },
+
   {
     id: 'twist',
     category: 'back',
@@ -130,6 +149,7 @@ export const EXERCISES = [
       { text: 'Now turn gently to your left.', seconds: 15, variant: 'left' },
     ],
   },
+
   {
     id: 'wrist-stretch',
     category: 'hands',
@@ -142,6 +162,7 @@ export const EXERCISES = [
       { text: 'Switch arms and repeat with easy movements.', seconds: 10, variant: 'flex' },
     ],
   },
+
   {
     id: 'finger-stretch',
     category: 'hands',
@@ -153,7 +174,11 @@ export const EXERCISES = [
       { text: 'Make a gentle fist.', seconds: 7, variant: 'fist' },
       { text: 'Spread them wide again.', seconds: 7, variant: 'spread' },
       { text: 'Gentle fist, then relax.', seconds: 7, variant: 'fist' },
-        {
+    ],
+  },
+
+  // NEW EXERCISE: HEADACHE RELIEF
+  {
     id: 'headache-relief',
     category: 'breathing',
     name: 'Headache Relief',
@@ -175,8 +200,6 @@ export const EXERCISES = [
         seconds: 30,
         variant: 'rest',
       },
-    ],
-  },
     ],
   },
 ]
